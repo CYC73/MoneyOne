@@ -382,7 +382,7 @@ export default function UploadPage() {
           </h1>
 
           <p className="mt-3 text-sm leading-6 text-[#938983]">
-            Drop your receipts, e-wallet transactions or payment screenshots.
+            Drop receipts, payment screenshots, or bank / TNG statement PDFs.
             MoneyOne will help turn them into organised financial records.
           </p>
         </div>
