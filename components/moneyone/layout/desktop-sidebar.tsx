@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { LogoMark } from "@/components/moneyone/ui/logo-mark";
 
 type DesktopSidebarProps = {
   onCaptureClick: () => void;
@@ -17,6 +18,12 @@ const navigationItems = [
   { label: "Insights", href: "/insights", icon: "◷" },
   { label: "Transactions", href: "/transactions", icon: "▤" },
 ];
+
+// Colour emoji like 👛 render differently per platform; use text glyphs
+// so every navigation icon matches the same minimal grey style.
+const navigationIcons: Record<string, string> = {
+  Wallet: "▣",
+};
 
 export function DesktopSidebar({
   onCaptureClick,
@@ -56,7 +63,7 @@ export function DesktopSidebar({
             : "text-[#8D8580] hover:bg-[#FAF7F4]"
         }`}
       >
-        <span className="text-lg">{item.icon}</span>
+        <span className="text-lg">{navigationIcons[item.label] ?? item.icon}</span>
         {!isCollapsed && <span>{item.label}</span>}
       </Link>
     );
@@ -79,9 +86,7 @@ export function DesktopSidebar({
           title="MoneyOne"
           className="flex min-w-0 items-center gap-3"
         >
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F29979] text-xl text-white shadow-sm">
-            ♡
-          </div>
+          <LogoMark size={44} />
 
           {!isCollapsed && (
             <div className="min-w-0">
