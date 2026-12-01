@@ -46,7 +46,7 @@ export function MascotBuddy() {
 
   return (
     <div
-      className="pointer-events-none fixed bottom-28 right-4 z-30 flex flex-col items-center gap-2 transition-all duration-[3800ms] ease-in-out lg:bottom-8 lg:right-8"
+      className="pointer-events-none fixed bottom-28 right-16 z-30 flex flex-col items-center gap-2 transition-all duration-[3800ms] ease-in-out lg:bottom-8 lg:right-28"
       style={{ transform: `translateX(${offsetX}px)` }}
     >
       {line && (

@@ -13,10 +13,10 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 
-export function LoginForm({
+function LoginFormInner({
   className,
   ...props
 }: React.ComponentPropsWithoutRef<"div">) {
@@ -25,6 +25,11 @@ export function LoginForm({
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  // Where the user was heading before being asked to log in (set by the
+  // middleware redirect as ?next=...). Defaults to the dashboard.
+  const redirectTo = searchParams.get("next") || "/";
 
   const handleLogin = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -38,9 +43,10 @@ export function LoginForm({
         password,
       });
       if (error) throw error;
-      // Update this route to redirect to an authenticated route. The user already has an active session.
-      router.push("/");
-      router.refresh();
+      // A full page navigation guarantees the server middleware re-reads
+      // the fresh session cookie; router.push alone can leave the client
+      // router cache thinking the user is still logged out.
+      window.location.href = redirectTo;
     } catch (error: unknown) {
       setError(error instanceof Error ? error.message : "An error occurred");
     } finally {
@@ -107,5 +113,14 @@ export function LoginForm({
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+// useSearchParams needs a Suspense boundary when the page is prerendered.
+export function LoginForm(props: React.ComponentPropsWithoutRef<"div">) {
+  return (
+    <Suspense fallback={null}>
+      <LoginFormInner {...props} />
+    </Suspense>
   );
 }
