@@ -17,19 +17,19 @@ type CategoryBreakdownProps = {
 };
 
 const categoryStyles: Record<string, { color: string; icon: string }> = {
-  "Food & Dining": { color: "#F29979", icon: "🍜" },
-  Shopping: { color: "#BCA9DD", icon: "🛍️" },
-  Transport: { color: "#A9C8AF", icon: "🚕" },
-  Entertainment: { color: "#F2CF85", icon: "🎬" },
-  Bills: { color: "#91B8D4", icon: "🧾" },
-  Health: { color: "#E5A8B5", icon: "💊" },
-  Education: { color: "#9AB6D9", icon: "📚" },
-  Others: { color: "#B9B1AA", icon: "📦" },
+  "Food & Dining": { color: "#F29979", icon: "/images/icons/cat-food.png" },
+  Shopping: { color: "#BCA9DD", icon: "/images/icons/cat-shopping.png" },
+  Transport: { color: "#A9C8AF", icon: "/images/icons/cat-transport.png" },
+  Entertainment: { color: "#F2CF85", icon: "/images/icons/cat-entertainment.png" },
+  Bills: { color: "#91B8D4", icon: "/images/icons/cat-bills.png" },
+  Health: { color: "#E5A8B5", icon: "/images/icons/cat-health.png" },
+  Education: { color: "#9AB6D9", icon: "/images/icons/cat-education.png" },
+  Others: { color: "#B9B1AA", icon: "/images/icons/cat-others.png" },
 };
 
 const defaultStyle = {
   color: "#B9B1AA",
-  icon: "📦",
+  icon: "/images/icons/cat-others.png",
 };
 
 // normalizeCategory comes from the shared lib (single source of truth).
@@ -223,9 +223,11 @@ export function CategoryBreakdown({
                           }}
                         />
 
-                        <span className="text-sm">
-                          {category.style.icon}
-                        </span>
+                        <img
+                          src={category.style.icon}
+                          alt=""
+                          className="h-5 w-5 object-contain"
+                        />
 
                         <span className="text-sm font-bold text-[#514943]">
                           {category.name}
@@ -261,7 +263,7 @@ export function CategoryBreakdown({
                     </p>
 
                     <h3 className="mt-2 text-lg font-extrabold text-[#34302E]">
-                      {selected.style.icon} {selected.name}
+                      <img src={selected.style.icon} alt="" className="mr-2 inline-block h-7 w-7 object-contain" />{selected.name}
                     </h3>
                   </div>
 

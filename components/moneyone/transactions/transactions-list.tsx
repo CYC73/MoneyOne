@@ -3,6 +3,14 @@
 
 import { useState } from "react";
 import { CATEGORIES_BY_TYPE, normalizeCategory } from "@/lib/categories";
+
+// Sticker icons for the four transaction types.
+const TYPE_ICONS: Record<string, string> = {
+  income: "/images/icons/income.png",
+  expense: "/images/icons/expenses.png",
+  transfer: "/images/icons/type-transfer.png",
+  refund: "/images/icons/type-refund.png",
+};
 import type { Transaction } from "@/components/moneyone/types/transaction";
 
 type TransactionItem = Transaction & {
@@ -205,7 +213,7 @@ const months = Array.from(
     {/* Search Bar */}
     <div className="mb-4">
     <div className="flex items-center gap-2.5 rounded-xl border border-[#F1EAE5] bg-white px-3 py-2.3 shadow-sm">
-        <span className="text-base">🔍</span>
+        <img src="/images/icons/search.png" alt="" className="h-5 w-5 shrink-0 object-contain" />
 
         <input
         type="text"
@@ -377,14 +385,7 @@ const months = Array.from(
             transaction.type === "income" ||
             transaction.type === "refund";
 
-          const icon =
-            transaction.type === "income"
-              ? "💰"
-              : transaction.type === "expense"
-              ? "🛍️"
-              : transaction.type === "transfer"
-              ? "🔄"
-              : "↩️";
+          const icon = TYPE_ICONS[transaction.type] ?? TYPE_ICONS.expense;
 
           const color =
             transaction.type === "income"
@@ -424,9 +425,9 @@ const months = Array.from(
             >
               <div className="flex min-w-0 items-center gap-3">
                 <div
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-xl ${color}`}
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${color}`}
                 >
-                  {icon}
+                  <img src={icon} alt="" className="h-8 w-8 object-contain" />
                 </div>
 
                 <div className="min-w-0">
@@ -486,14 +487,12 @@ const months = Array.from(
             </div>
 
             <div className="mb-5 flex items-center gap-3 rounded-2xl border border-[#F1EAE5] bg-white p-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FDF0EA] text-2xl">
-                {formData.type === "income"
-                  ? "💰"
-                  : formData.type === "expense"
-                  ? "🛍️"
-                  : formData.type === "transfer"
-                  ? "🔄"
-                  : "↩️"}
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FDF0EA]">
+                <img
+                  src={TYPE_ICONS[formData.type] ?? TYPE_ICONS.expense}
+                  alt=""
+                  className="h-9 w-9 object-contain"
+                />
               </div>
               <div>
                 <p className="text-xs text-[#A49A94]">
@@ -533,12 +532,12 @@ const months = Array.from(
                       }`}
                     >
                       {type === "expense"
-                        ? "🛍️ Expense"
+                        ? "Expense"
                         : type === "income"
-                        ? "💰 Income"
+                        ? "Income"
                         : type === "transfer"
-                        ? "🔄 Transfer"
-                        : "↩️ Refund"}
+                        ? "Transfer"
+                        : "Refund"}
                     </button>
                   ))}
                 </div>
