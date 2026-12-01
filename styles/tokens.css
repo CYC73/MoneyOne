@@ -1,0 +1,33 @@
+
+:root {
+  /* MoneyOne Colors */
+  --mo-cream: #FFFDFC;
+  --mo-peach: #FDF0EA;
+  --mo-coral: #F29979;
+  --mo-sage: #E9F2EB;
+  --mo-lavender: #F0EAF9;
+  --mo-butter: #FFF0C9;
+
+  --mo-ink: #34302E;
+  --mo-muted: #938983;
+  --mo-border: #F1EAE5;
+
+  /* Border Radius */
+  --mo-radius-sm: 12px;
+  --mo-radius-md: 20px;
+  --mo-radius-lg: 28px;
+  --mo-radius-xl: 32px;
+
+  /* Spacing */
+  --mo-space-1: 4px;
+  --mo-space-2: 8px;
+  --mo-space-3: 12px;
+  --mo-space-4: 16px;
+  --mo-space-5: 20px;
+  --mo-space-6: 24px;
+  --mo-space-8: 32px;
+
+  /* Shadows */
+  --mo-shadow-card: 0 4px 20px rgba(70, 50, 40, 0.04);
+  --mo-shadow-float: 0 12px 32px rgba(70, 50, 40, 0.10);
+}

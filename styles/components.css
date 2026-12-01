@@ -1,0 +1,720 @@
+/*MONEYONE COMPONENT STYLES */
+
+
+  /* Standard Card */
+  .mo-card {
+    background: white;
+    border: 1px solid var(--mo-border);
+    border-radius: var(--mo-radius-lg);
+    padding: 20px;
+    box-shadow: var(--mo-shadow-card);
+  }
+
+  /* Soft Peach Card */
+  .mo-card-peach {
+    background: var(--mo-peach);
+    border-radius: var(--mo-radius-lg);
+    padding: 20px;
+  }
+
+  /* Sage Card */
+  .mo-card-sage {
+    background: var(--mo-sage);
+    border-radius: var(--mo-radius-lg);
+    padding: 20px;
+  }
+
+  /* Lavender Card */
+  .mo-card-lavender {
+    background: var(--mo-lavender);
+    border-radius: var(--mo-radius-lg);
+    padding: 20px;
+  }
+
+  /* Section Title */
+  .mo-section-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--mo-ink);
+    letter-spacing: -0.02em;
+  }
+
+  /* Muted Description */
+  .mo-description {
+    font-size: 12px;
+    color: var(--mo-muted);
+  }
+
+
+/* MONEYONE 3D WALLET */
+
+/* =========================================
+   MONEYONE 3D ANIMATED WALLET
+========================================= */
+
+.mo-wallet-shadow {
+  position: absolute;
+  bottom: 23px;
+  left: 50%;
+  width: 72%;
+  height: 35px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(139, 77, 57, 0.22);
+  filter: blur(18px);
+}
+
+/* Main 3D Wallet */
+.mo-wallet-3d {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 380px);
+  height: 215px;
+  perspective: 1000px;
+  transform: rotate(-8deg) rotateX(8deg);
+  transform-style: preserve-3d;
+  animation: mo-wallet-float 5s ease-in-out infinite;
+}
+
+/* Thick Bottom and Side Layer */
+.mo-wallet-depth {
+  position: absolute;
+  inset: 0;
+  transform: translate(18px, 25px);
+  border-radius: 32px;
+  background: linear-gradient(
+    145deg,
+    #DB876C 0%,
+    #C86E56 55%,
+    #A95140 100%
+  );
+  box-shadow:
+    0 25px 30px rgba(120, 65, 48, 0.28),
+    8px 12px 18px rgba(120, 65, 48, 0.12);
+}
+
+/* Wallet Front */
+.mo-wallet-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 32px;
+  background: linear-gradient(
+    135deg,
+    #FFC0A9 0%,
+    #F49B7F 48%,
+    #E98268 100%
+  );
+  box-shadow:
+    inset 0 4px 10px rgba(255, 255, 255, 0.55),
+    inset 0 -8px 16px rgba(155, 75, 53, 0.12),
+    0 10px 20px rgba(155, 91, 67, 0.12);
+}
+
+/* Surface Reflection */
+.mo-wallet-face::before {
+  content: "";
+  position: absolute;
+  top: -35px;
+  left: 8%;
+  width: 75%;
+  height: 65px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  filter: blur(15px);
+}
+
+/* Inner Stitching */
+.mo-wallet-stitch {
+  position: absolute;
+  z-index: 5;
+  inset: 9px;
+  border: 1px dashed rgba(255, 255, 255, 0.55);
+  border-radius: 25px;
+  pointer-events: none;
+}
+
+/* Wallet Brand */
+.mo-wallet-brand {
+  position: absolute;
+  z-index: 3;
+  top: 30px;
+  left: 30px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  color: rgba(117, 75, 61, 0.72);
+}
+
+/* Balance */
+.mo-wallet-balance {
+  position: absolute;
+  z-index: 4;
+  top: 75px;
+  left: 30px;
+}
+
+.mo-wallet-balance p {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: rgba(117, 75, 61, 0.7);
+}
+
+.mo-wallet-balance h2 {
+  margin-top: 7px;
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 1000;
+  letter-spacing: -1px;
+  color: #754B3D;
+  text-shadow: 0 2px 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Front Pocket */
+.mo-wallet-pocket {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 30%;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(
+    135deg,
+    #F5A087,
+    #E77F65
+  );
+  box-shadow: inset 0 5px 12px rgba(140, 65, 45, 0.10);
+}
+
+/* Gold Clasp */
+.mo-wallet-clasp {
+  position: absolute;
+  z-index: 6;
+  right: 28px;
+  bottom: 28px;
+  display: flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #FFE5A4;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFE69B, #EFAE35);
+  box-shadow: 0 4px 8px rgba(140, 85, 30, 0.2);
+}
+
+.mo-wallet-clasp > div {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(157, 104, 38, 0.55);
+}
+
+/* Floating Coins */
+.mo-wallet-coin {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #FFF0C9;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFE69B, #EFAE35);
+  color: #9D6826;
+  font-size: 20px;
+  font-weight: 900;
+  box-shadow: 0 8px 15px rgba(170, 110, 35, 0.22);
+}
+
+.mo-wallet-coin-one {
+  top: 2px;
+  right: 12%;
+  animation: mo-coin-float 3.5s ease-in-out infinite;
+}
+
+.mo-wallet-coin-two {
+  bottom: 12px;
+  left: 8%;
+  width: 36px;
+  height: 36px;
+  font-size: 17px;
+  animation: mo-coin-float 4s ease-in-out infinite reverse;
+}
+
+/* Sparkles */
+.mo-wallet-sparkle {
+  position: absolute;
+  z-index: 3;
+  color: #E9B95E;
+  text-shadow: 0 3px 8px rgba(220, 170, 80, 0.2);
+}
+
+.mo-wallet-sparkle-one {
+  top: 5px;
+  left: 12%;
+  font-size: 30px;
+  animation: mo-sparkle 3s ease-in-out infinite;
+}
+
+.mo-wallet-sparkle-two {
+  right: 10%;
+  bottom: 25px;
+  font-size: 22px;
+  animation: mo-sparkle 3.5s ease-in-out infinite reverse;
+}
+
+/* Wallet Floating Animation */
+@keyframes mo-wallet-float {
+  0%, 100% {
+    transform: rotate(-8deg) rotateX(8deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(-6deg) rotateX(8deg) translateY(-9px);
+  }
+}
+
+/* Coin Animation */
+@keyframes mo-coin-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(12deg);
+  }
+}
+
+/* Sparkle Animation */
+@keyframes mo-sparkle {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.85) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+
+/* Mobile Adjustment */
+@media (max-width: 480px) {
+  .mo-wallet-3d {
+    width: 88%;
+    height: 185px;
+  }
+
+  .mo-wallet-brand {
+    top: 25px;
+    left: 24px;
+    font-size: 8px;
+  }
+
+  .mo-wallet-balance {
+    top: 67px;
+    left: 24px;
+  }
+
+  .mo-wallet-balance h2 {
+    font-size: 23px;
+  }
+
+  .mo-wallet-depth {
+    transform: translate(13px, 19px);
+  }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .mo-wallet-3d,
+  .mo-wallet-coin,
+  .mo-wallet-sparkle {
+    animation: none;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .mo-wallet,
+  .mo-wallet-coin,
+  .mo-wallet-sparkle {
+    animation: none;
+  }
+}
+
+
+/* =================================
+   MONEYONE - INTERACTIVE MONEY ISLAND
+================================= */
+
+.mo-island-card {
+  background: white;
+  border: 1px solid var(--mo-border);
+  border-radius: 28px;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.mo-island-heading h2 {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--mo-ink);
+}
+
+.mo-island-heading p {
+  color: var(--mo-muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.mo-island-eyebrow {
+  color: #D97857 !important;
+  font-size: 10px !important;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+}
+
+/* Island Scene */
+
+.mo-island-scene {
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  overflow: hidden;
+}
+
+.mo-island-land {
+  position: relative;
+  width: 460px;
+  height: 290px;
+  flex-shrink: 0;
+  border-radius: 45% 48% 42% 46%;
+  background:
+    radial-gradient(ellipse at 50% 35%, #DCEBCB 0%, #B8D5A7 65%, #8DB88C 100%);
+  transform: rotateX(55deg) rotateZ(-35deg);
+  transform-style: preserve-3d;
+  box-shadow:
+    0 35px 0 #A6C89B,
+    0 45px 0 #8CB58B,
+    0 65px 35px rgba(69, 104, 74, 0.20);
+  animation: island-float 5s ease-in-out infinite;
+}
+
+/* River */
+
+.mo-island-river {
+  position: absolute;
+  width: 95px;
+  height: 330px;
+  top: -20px;
+  left: 185px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    #9ED9DD,
+    #D3F0E9,
+    #9ED9DD
+  );
+  transform: rotate(35deg);
+  opacity: 0.9;
+  box-shadow: inset 0 0 12px rgba(255,255,255,0.7);
+}
+
+/* Buildings */
+
+.mo-island-place {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transform: translateZ(30px);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.mo-island-place:hover,
+.mo-island-place.is-selected {
+  transform: translateZ(45px) scale(1.13);
+  filter: drop-shadow(0 12px 8px rgba(75, 74, 55, 0.22));
+}
+
+.mo-place-building {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  border: 3px solid rgba(255,255,255,0.8);
+  border-radius: 22px;
+  background: #FFFDFC;
+  font-size: 34px;
+  box-shadow: 0 9px 0 rgba(105, 131, 91, 0.3);
+}
+
+.mo-place-name {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.94);
+  color: #62574F;
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* Building Positions */
+
+.mo-place-income {
+  top: 35px;
+  left: 70px;
+}
+
+.mo-place-spending {
+  top: 145px;
+  left: 300px;
+}
+
+.mo-place-insights {
+  top: 15px;
+  left: 300px;
+}
+
+.mo-place-transactions {
+  top: 175px;
+  left: 85px;
+}
+
+/* Selected Location */
+
+.mo-island-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: #FAF7F4;
+}
+
+.mo-island-info h3 {
+  margin-top: 5px;
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--mo-ink);
+}
+
+.mo-island-info p:not(.mo-island-eyebrow) {
+  margin-top: 4px;
+  color: var(--mo-muted);
+  font-size: 12px;
+}
+
+.mo-island-info button {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #F29979;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform 0.2s ease;
+}
+
+.mo-island-info button:hover {
+  transform: scale(1.05);
+}
+
+@keyframes island-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mo-island-card {
+    padding: 18px;
+  }
+
+  .mo-island-scene {
+    min-height: 320px;
+    overflow: hidden;
+  }
+
+  .mo-island-land {
+    scale: 0.72;
+  }
+
+  .mo-island-info {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mo-island-land {
+    animation: none;
+  }
+}
+
+
+/* =================================
+   MONEYONE - IMAGE ISLAND
+================================= */
+
+.mo-island-image-wrap {
+  position: relative;
+  width: 100%;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.mo-island-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Transparent clickable building areas */
+
+.mo-island-hotspot {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.mo-island-hotspot:hover,
+.mo-island-hotspot.is-hovered  {
+  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.4);
+  transform: scale(1.04);
+}
+/* Building name label */
+
+.mo-island-hotspot-label {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  z-index: 3;
+
+  padding: 6px 11px;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.96);
+  color: #62574F;
+
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+
+  /* Always visible */
+  opacity: 1;
+  pointer-events: none;
+
+  transform: translate(-50%, 0);
+
+  box-shadow: 0 4px 12px rgba(70, 50, 40, 0.12);
+
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.mo-island-hotspot:hover .mo-island-hotspot-label,
+.mo-island-hotspot.is-hovered .mo-island-hotspot-label {
+  transform: translate(-50%, -4px);
+  box-shadow: 0 6px 16px rgba(70, 50, 40, 0.18);
+}
+
+/* Selected Building Information */
+
+.mo-island-selected-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: #FDF0EA;
+  color: #D97857;
+  font-size: 22px;
+}
+
+@media (max-width: 600px) {
+  .mo-island-image-wrap {
+    border-radius: 16px;
+  }
+
+  .mo-island-hotspot {
+    border-radius: 10px;
+  }
+
+  .mo-island-hotspot-label {
+    font-size: 8px;
+    padding: 4px 7px;
+  }
+}
+
+/* Mobile Money Island Labels */
+@media (max-width: 600px) {
+
+  .mo-island-hotspot-label {
+    display: block;
+
+    /* Move labels above the buildings */
+    top: -2.2em;
+    bottom: auto;
+
+    /* Smaller text for mobile */
+    font-size: clamp(6px, 1.8vw, 8px);
+    padding: 3px 6px;
+
+    /* Keep labels readable */
+    white-space: nowrap;
+    border-radius: 12px;
+  }
+
+}
+
+
+/* MoneyOne - Capture Floating Animation */
+
+.mo-capture-float {
+  display: inline-block;
+  animation: mo-capture-float 3s ease-in-out infinite;
+}
+
+@keyframes mo-capture-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
