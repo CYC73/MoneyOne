@@ -304,27 +304,33 @@
 /* Mobile Adjustment */
 @media (max-width: 480px) {
   .mo-wallet-3d {
-    width: 88%;
-    height: 185px;
+    width: 92%;
+    height: 200px;
   }
 
   .mo-wallet-brand {
-    top: 25px;
-    left: 24px;
+    top: 18px;
+    left: 16px;
     font-size: 8px;
   }
 
   .mo-wallet-balance {
-    top: 67px;
-    left: 24px;
+    top: 52px;
+    left: 16px;
   }
 
   .mo-wallet-balance h2 {
-    font-size: 23px;
+    font-size: 21px;
+    letter-spacing: -0.5px;
   }
 
   .mo-wallet-depth {
-    transform: translate(13px, 19px);
+    transform: translate(9px, 13px);
+  }
+
+  .mo-wallet-stitch {
+    inset: 7px;
+    border-radius: 20px;
   }
 }
 

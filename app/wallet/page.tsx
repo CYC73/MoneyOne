@@ -125,13 +125,17 @@ export default async function WalletPage({
         >
 
           {/* Page Header */}
-          <h1 className="mb-8 flex items-center gap-3 text-3xl font-extrabold text-[#34302E] sm:text-4xl">
-            <span
-              aria-hidden="true"
-              className="h-8 w-1.5 shrink-0 rounded-full bg-[#F29979] sm:h-9"
-            />
-            Wallet
-          </h1>
+          <div className="mb-8 flex items-center justify-between gap-3">
+            <h1 className="flex items-center gap-3 text-3xl font-extrabold text-[#34302E] sm:text-4xl">
+              <span
+                aria-hidden="true"
+                className="h-8 w-1.5 shrink-0 rounded-full bg-[#F29979] sm:h-9"
+              />
+              Wallet
+            </h1>
+            {/* Mascot beside the title on mobile (corner version on desktop) */}
+            <MascotBuddy variant="inline" />
+          </div>
 
           {/* Wallet + Financial Overview */}
           <section className="grid gap-5 xl:grid-cols-[1.15fr_0.85fr]">

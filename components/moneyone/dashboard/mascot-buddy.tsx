@@ -12,41 +12,69 @@ const EXPRESSIONS = [
 ];
 
 const BUDDY_LINES = [
-    "Hi! Keep tracking your money.",
-    "Small steps matter!",
-    "I am watching your money.",
-    "You are doing great!",
-    "Remember to log today!",
-  ];
+  "Hi! Keep tracking your money.",
+  "Small steps matter!",
+  "I am watching your money.",
+  "You are doing great!",
+  "Remember to log today!",
+];
 
-// The MoneyOne money-bag mascot. Lives in the Wallet page only (it has
-// open space there). Bounces in place, paces a little, and each click
-// cycles to the next expression sticker with a random encouragement line.
-export function MascotBuddy() {
+// The MoneyOne money-bag mascot.
+// variant "corner" (desktop-style fixed overlay) and "inline" (compact,
+// sits next to the page title on mobile where the corner would overlap).
+export function MascotBuddy({
+  variant = "corner",
+}: {
+  variant?: "corner" | "inline";
+}) {
   const [expressionIndex, setExpressionIndex] = useState(0);
   const [line, setLine] = useState<string | null>(null);
   const [offsetX, setOffsetX] = useState(0);
 
   // Slow wandering: every few seconds the buddy drifts a little
-  // sideways, hopping along as it goes.
+  // sideways, hopping along as it goes (corner variant only).
   useEffect(() => {
+    if (variant !== "corner") return;
     const timer = setInterval(() => {
       setOffsetX(Math.random() * 120 - 60);
     }, 4000);
     return () => clearInterval(timer);
-  }, []);
+  }, [variant]);
 
   const handleClick = () => {
-    // Cycle expressions and show a random encouragement line.
     setExpressionIndex((current) => (current + 1) % EXPRESSIONS.length);
     setLine(BUDDY_LINES[Math.floor(Math.random() * BUDDY_LINES.length)]);
   };
 
   const expression = EXPRESSIONS[expressionIndex];
 
+  if (variant === "inline") {
+    // Compact version beside the page title on mobile.
+    return (
+      <button
+        type="button"
+        onClick={handleClick}
+        aria-label={expression.label}
+        className="relative block cursor-pointer lg:hidden"
+      >
+        {line && (
+          <span className="absolute -top-9 left-1/2 w-max max-w-[160px] -translate-x-1/2 rounded-xl border border-[#F1EAE5] bg-white px-2.5 py-1.5 text-center text-[10px] font-bold text-[#62574F] shadow-[0_6px_16px_rgba(70,50,40,0.12)]">
+            {line}
+          </span>
+        )}
+        <img
+          src={expression.src}
+          alt=""
+          className="mo-buddy h-16 w-16 object-contain drop-shadow-[0_6px_14px_rgba(70,50,40,0.2)]"
+        />
+      </button>
+    );
+  }
+
+  // Corner variant (desktop overlay in the Wallet page's open space).
   return (
     <div
-      className="pointer-events-none fixed bottom-28 right-16 z-30 flex flex-col items-center gap-2 transition-all duration-[3800ms] ease-in-out lg:bottom-8 lg:right-28"
+      className="pointer-events-none fixed bottom-28 right-16 z-30 hidden flex-col items-center gap-2 transition-all duration-[3800ms] ease-in-out lg:flex lg:bottom-8 lg:right-28"
       style={{ transform: `translateX(${offsetX}px)` }}
     >
       {line && (
