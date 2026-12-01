@@ -235,20 +235,10 @@ export function SpendingCalendar({
 
   return (
     <section className="mt-10">
-      {/* Section Header */}
-      <div className="mb-5">
-        <p className="text-xs font-bold tracking-widest text-[#F29979]">
-          DAILY SPENDING
-        </p>
-
-        <h2 className="mt-2 text-xl font-extrabold text-[#34302E]">
-          Spending Calendar
-        </h2>
-
-        <p className="mt-1 text-sm text-[#938983]">
-          Explore how your spending changes throughout the month.
-        </p>
-      </div>
+      <h2 className="mb-5 flex items-center gap-2.5 pl-2 text-xl font-extrabold text-[#34302E]">
+              <img src="/images/icons/calendar.png" alt="" className="h-8 w-8 object-contain" />
+        Spending Calendar
+      </h2>
 
       <div className="rounded-[28px] border border-[#F1EAE5] bg-white p-5 sm:p-7">
         {/* Calendar Header */}
@@ -260,9 +250,7 @@ export function SpendingCalendar({
 
             <p className="mt-1 text-xs text-[#A49A94]">
               {hasEnoughData
-                ? `Compared with your typical daily spending (${formatRM(
-                    medianDailySpending
-                  )})`
+                ? `${spendingDays} days with spending recorded`
                 : `Building your personal baseline · ${spendingValues.length}/5 spending days`}
             </p>
           </div>

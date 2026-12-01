@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local project guide (AI session handbook, not for GitHub)
+MoneyOne_Project_Guide.md
+MoneyOne_Project_Guide.docx

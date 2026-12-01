@@ -820,3 +820,19 @@
   transform-origin: bottom center;
 }
 
+
+/* Money Leaks mascot: gentle drip sway, coins keep falling */
+@keyframes mo-leak-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.mo-leak-buddy {
+  animation: mo-leak-sway 2.8s ease-in-out infinite;
+  transform-origin: top center;
+}

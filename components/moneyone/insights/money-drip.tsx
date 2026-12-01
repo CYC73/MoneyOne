@@ -116,21 +116,14 @@ export function MoneyDrip({ transactions }: MoneyDripProps) {
       {/* Heading */}
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-[9px] font-bold tracking-[0.14em] text-[#A56E5D]">
-            01 · MONEY DRIP
-          </p>
-          <h3 className="mt-1 text-base font-black text-[#704A3E] sm:text-xl">
-            Small drops add up
+          <h3 className="text-base font-black text-[#704A3E] sm:text-xl">
+            Repeated Small Purchases
           </h3>
         </div>
-        <span className="text-xl sm:text-2xl">💧</span>
       </div>
 
       {/* Main Amount */}
       <div className="mt-4">
-        <p className="text-[9px] font-semibold tracking-wide text-[#A47768]">
-          REPEATED SMALL PURCHASES
-        </p>
 
         {hasEnoughData ? (
           <>

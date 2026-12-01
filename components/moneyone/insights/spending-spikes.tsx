@@ -109,11 +109,8 @@ export function SpendingSpikes({ transactions }: SpendingSpikesProps) {
       {/* Heading */}
       <div className="flex items-center justify-between gap-2">
         <div>
-          <p className="text-[9px] font-bold tracking-[0.14em] text-[#688571]">
-            03 · SPENDING SPIKES
-          </p>
-          <h3 className="mt-1 text-base font-black text-[#42664D] sm:text-xl">
-            Daily spending
+          <h3 className="text-base font-black text-[#42664D] sm:text-xl">
+            Daily Spending
           </h3>
         </div>
 

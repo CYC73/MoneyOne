@@ -133,20 +133,10 @@ export function CategoryBreakdown({
 
   return (
     <section className="mt-10">
-      {/* Section Header */}
-      <div className="mb-5">
-        <p className="text-xs font-bold tracking-widest text-[#F29979]">
-          SPENDING ANALYSIS
-        </p>
-
-        <h2 className="mt-2 text-xl font-extrabold text-[#34302E]">
-          Category Breakdown
-        </h2>
-
-        <p className="mt-1 text-sm text-[#938983]">
-          See where your money goes this month.
-        </p>
-      </div>
+      <h2 className="mb-5 flex items-center gap-2.5 pl-2 text-xl font-extrabold text-[#34302E]">
+              <img src="/images/icons/cat-pie.png" alt="" className="h-8 w-8 object-contain" />
+        Category Breakdown
+      </h2>
 
       <div className="rounded-[28px] border border-[#F1EAE5] bg-white p-5 sm:p-7">
         {categories.length === 0 ? (

@@ -93,12 +93,14 @@ export function SpendingOrbit({ transactions }: SpendingOrbitProps) {
   const maxTotal = repeatedMerchants[0]?.total ?? 0;
   const planets = repeatedMerchants.slice(0, 5);
 
+  // Planets sit ON the orbit rings, by spending rank:
+  // biggest spender closest to the center.
   const planetPositions = [
-    { top: "8%", left: "12%" },
-    { top: "13%", right: "12%" },
-    { bottom: "13%", left: "8%" },
-    { bottom: "10%", right: "12%" },
-    { top: "42%", left: "42%" },
+    { top: "50%", left: "50%", transform: "translate(-185%, -50%)" },
+    { top: "50%", left: "50%", transform: "translate(72%, -50%)" },
+    { top: "50%", left: "50%", transform: "translate(-50%, -195%)" },
+    { top: "50%", left: "50%", transform: "translate(-50%, 92%)" },
+    { top: "50%", left: "50%", transform: "translate(-275%, -50%)" },
   ];
 
   return (
@@ -106,14 +108,10 @@ export function SpendingOrbit({ transactions }: SpendingOrbitProps) {
       {/* Heading */}
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-[9px] font-bold tracking-[0.14em] text-[#806A9E]">
-            02 · SPENDING ORBIT
-          </p>
-          <h3 className="mt-1 text-base font-black text-[#5E4C7B] sm:text-xl">
-            Merchant universe
+          <h3 className="text-base font-black text-[#5E4C7B] sm:text-xl">
+            Merchant Universe
           </h3>
         </div>
-        <span className="text-xl sm:text-2xl">🪐</span>
       </div>
 
       {/* Summary */}
@@ -138,13 +136,13 @@ export function SpendingOrbit({ transactions }: SpendingOrbitProps) {
       ) : (
         <>
           {/* Orbit */}
-          <div className="relative mx-auto mt-4 aspect-square w-full max-w-[210px]">
-            <div className="absolute inset-[8%] rounded-full border border-dashed border-[#CBB9E3]" />
-            <div className="absolute inset-[23%] rounded-full border border-dashed border-[#CBB9E3]" />
-            <div className="absolute inset-[37%] rounded-full border border-[#CBB9E3]/70" />
+          <div className="relative mx-auto mt-4 aspect-square w-full max-w-[260px]">
+            <div className="absolute inset-0 rounded-full border border-dashed border-[#CBB9E3]" />
+            <div className="absolute inset-[19%] rounded-full border border-dashed border-[#CBB9E3]" />
+            <div className="absolute inset-[38%] rounded-full border border-[#CBB9E3]/70" />
 
-            <div className="absolute left-1/2 top-1/2 z-10 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#B9A3D9] text-2xl shadow-lg shadow-[#B9A3D9]/30 sm:h-[68px] sm:w-[68px] sm:text-3xl">
-              🪐
+            <div className="absolute left-1/2 top-1/2 z-10 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#B9A3D9] shadow-lg shadow-[#B9A3D9]/30 sm:h-[68px] sm:w-[68px]">
+              <img src="/images/icons/planet.png" alt="" className="h-10 w-10 object-contain" />
             </div>
 
             {planets.map((planet, index) => {
@@ -164,7 +162,7 @@ export function SpendingOrbit({ transactions }: SpendingOrbitProps) {
                       selectedMerchant === planet.key ? null : planet.key
                     )
                   }
-                  className={`absolute z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full shadow-md transition-transform hover:scale-110 ${
+                  className={`absolute z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-2 border-white/80 shadow-md transition-transform hover:scale-110 ${
                     selectedMerchant === planet.key
                       ? "ring-2 ring-[#806A9E] ring-offset-2"
                       : ""

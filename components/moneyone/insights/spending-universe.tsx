@@ -20,20 +20,14 @@ export function SpendingUniverse({
 }: SpendingUniverseProps) {
   return (
     <section className="mt-12">
-      {/* Unified Section Heading */}
-      <div className="mb-6">
-        <p className="text-xs font-bold tracking-[0.18em] text-[#938983]">
-          HIDDEN MONEY LEAKS
-        </p>
-
-        <h2 className="mt-2 text-2xl font-black tracking-tight text-[#34302E] sm:text-3xl">
-          Your Spending Universe 🪐
-        </h2>
-
-        <p className="mt-2 text-sm text-[#938983]">
-          Little habits. Bigger impact.
-        </p>
-      </div>
+      <h2 className="mb-6 flex items-center gap-3 pl-2 text-xl font-extrabold text-[#34302E]">
+        <img
+          src="/images/icons/money-leaks.png"
+          alt=""
+          className="mo-leak-buddy h-14 w-14 object-contain"
+        />
+        Money Leaks
+      </h2>
 
       {/* Bento Grid */}
         <div className="grid grid-cols-1 items-stretch gap-4 sm:gap-5">
