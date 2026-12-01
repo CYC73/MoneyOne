@@ -28,15 +28,13 @@ export default async function TransactionsPage() {
           "
         >
           {/* Page Header */}
-          <div>
-            <h1 className="text-3xl font-extrabold text-[#34302E]">
-              Transaction Station 🏪
-            </h1>
-
-            <p className="mt-3 text-sm text-[#938983]">
-              Explore and manage all your financial records.
-            </p>
-          </div>
+          <h1 className="mb-8 flex items-center gap-3 text-3xl font-extrabold text-[#34302E] sm:text-4xl">
+            <span
+              aria-hidden="true"
+              className="h-8 w-1.5 shrink-0 rounded-full bg-[#F29979] sm:h-9"
+            />
+            Transactions
+          </h1>
 
           {/* Transactions Section */}
           <section className="mt-8 rounded-[28px] border border-[#F1EAE5] bg-white p-5 sm:p-6">

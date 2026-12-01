@@ -809,3 +809,23 @@
     transform: translateY(-4px);
   }
 }
+
+/* MoneyOne - Mascot Buddy */
+
+/* Hop cycle: jump up, squash a little on landing, pause, repeat.
+   No limbs needed - the bag just bounces like a spring. */
+@keyframes mo-buddy-hop {
+  0%    { transform: translateY(0) scale(1, 1); }
+  12%   { transform: translateY(2px) scale(1.08, 0.9); }
+  30%   { transform: translateY(-14px) scale(0.96, 1.06); }
+  55%   { transform: translateY(0) scale(1, 1); }
+  62%   { transform: translateY(2px) scale(1.06, 0.92); }
+  72%   { transform: translateY(0) scale(1, 1); }
+  100%  { transform: translateY(0) scale(1, 1); }
+}
+
+.mo-buddy {
+  animation: mo-buddy-hop 2.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+

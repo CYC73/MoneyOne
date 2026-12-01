@@ -111,19 +111,13 @@ export default async function InsightsPage({
         >
 
           {/* Page Header */}
-          <div className="mb-7">
-            <p className="text-[10px] font-bold tracking-[0.18em] text-[#F29979] sm:text-xs">
-              MONEYONE · INSIGHTS
-            </p>
-
-            <h1 className="mt-2 text-2xl font-extrabold text-[#34302E] sm:text-3xl">
-              Insights Observatory 🔭
-            </h1>
-
-            <p className="mt-2 max-w-lg text-xs leading-5 text-[#938983] sm:text-sm">
-              Discover where your money goes and uncover hidden spending habits.
-            </p>
-          </div>
+          <h1 className="mb-8 flex items-center gap-3 text-3xl font-extrabold text-[#34302E] sm:text-4xl">
+            <span
+              aria-hidden="true"
+              className="h-8 w-1.5 shrink-0 rounded-full bg-[#F29979] sm:h-9"
+            />
+            Insights
+          </h1>
 
           {/* Financial Overview */}
           <section>

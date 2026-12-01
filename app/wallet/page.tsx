@@ -2,6 +2,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { MonthSelector } from "@/components/moneyone/month-selector";
 import { AppShell } from "@/components/moneyone/layout/app-shell";
+import { MascotBuddy } from "@/components/moneyone/dashboard/mascot-buddy";
 
 export const instant = false;
 
@@ -124,19 +125,13 @@ export default async function WalletPage({
         >
 
           {/* Page Header */}
-          <div className="mb-8">
-            <p className="text-base font-bold tracking-wider text-[#F29979]">
-              MONEYONE · WALLET
-            </p>
-
-            <h1 className="mt-2 text-3xl font-extrabold text-[#34302E] sm:text-4xl">
-              Your Money, Your Control 👛
-            </h1>
-
-            <p className="mt-2 text-base text-[#938983]">
-              A clear picture of your financial position.
-            </p>
-          </div>
+          <h1 className="mb-8 flex items-center gap-3 text-3xl font-extrabold text-[#34302E] sm:text-4xl">
+            <span
+              aria-hidden="true"
+              className="h-8 w-1.5 shrink-0 rounded-full bg-[#F29979] sm:h-9"
+            />
+            Wallet
+          </h1>
 
           {/* Wallet + Financial Overview */}
           <section className="grid gap-5 xl:grid-cols-[1.15fr_0.85fr]">
@@ -223,11 +218,6 @@ export default async function WalletPage({
                   ✧
                 </div>
               </div>
-
-              {/* Wallet Description */}
-              <p className="relative z-10 mt-1 text-center text-xs font-medium text-[#956E60]">
-                Based on your recorded transactions
-              </p>
             </div>
 
             {/* Financial Overview */}
@@ -247,8 +237,13 @@ export default async function WalletPage({
 
                 {/* Total Income */}
                 <div className="flex flex-col justify-between rounded-[26px] border border-white/70 bg-[#E9F2EB]/80 p-5 shadow-[0_8px_25px_rgba(70,100,75,0.05)] backdrop-blur-xl">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/70 text-xl">
-                    🌱
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/70">
+                    {/* Income: sticker icon (AI-generated set) */}
+                    <img
+                      src="/images/icons/income.png"
+                      alt=""
+                      className="h-8 w-8 object-contain"
+                    />
                   </div>
 
                   <div className="mt-7">
@@ -259,17 +254,18 @@ export default async function WalletPage({
                     <p className="mt-1 text-xl font-black text-[#42664D] sm:text-2xl">
                       {formatRM(totalIncome)}
                     </p>
-
-                    <p className="mt-2 text-[10px] text-[#7F9B85]">
-                      ↑ Money received
-                    </p>
                   </div>
                 </div>
 
                 {/* Actual Expenses */}
                 <div className="flex flex-col justify-between rounded-[26px] border border-white/70 bg-[#FCE9E2]/80 p-5 shadow-[0_8px_25px_rgba(155,91,67,0.05)] backdrop-blur-xl">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/70 text-xl">
-                    🛍️
+                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/70">
+                    {/* Spending: sticker icon (AI-generated set) */}
+                    <img
+                      src="/images/icons/expenses.png"
+                      alt=""
+                      className="h-8 w-8 object-contain"
+                    />
                   </div>
 
                   <div className="mt-7">
@@ -279,10 +275,6 @@ export default async function WalletPage({
 
                     <p className="mt-1 text-xl font-black text-[#A45E49] sm:text-2xl">
                       {formatRM(actualExpenses)}
-                    </p>
-
-                    <p className="mt-2 text-[10px] text-[#BD8B79]">
-                      ↓ Money spent
                     </p>
                   </div>
                 </div>
@@ -297,14 +289,15 @@ export default async function WalletPage({
                     <p className="mt-1 text-2xl font-black text-[#62517D]">
                       {netCashFlow >= 0 ? "+" : "-"} {formatRM(Math.abs(netCashFlow))}
                     </p>
-
-                    <p className="mt-2 text-[10px] text-[#A49A94]">
-                      Income minus actual expenses
-                    </p>
                   </div>
 
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0EAF9] text-xl">
-                    💜
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0EAF9]">
+                    {/* Cash flow: sticker icon (AI-generated set) */}
+                    <img
+                      src="/images/icons/cashflow.png"
+                      alt=""
+                      className="h-9 w-9 object-contain"
+                    />
                   </div>
                 </div>
 
@@ -312,13 +305,9 @@ export default async function WalletPage({
             </div>
           </section>
 
-          {/* Footer */}
-          <p className="mt-8 text-center text-[10px] text-[#B5AAA3]">
-            MoneyOne · Your money, all in one place ♡
-          </p>
-
         </div>
       </main>
+      <MascotBuddy />
     </AppShell>
   );
 }

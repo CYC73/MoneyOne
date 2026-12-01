@@ -72,7 +72,7 @@ export function MoneyIsland() {
 
     setTimeout(() => {
       router.push(target);
-    }, 320);
+    }, 180);
   };
 
   return (
