@@ -1,15 +1,55 @@
 
-import Groq from "groq-sdk";
 import { NextResponse } from "next/server";
+import { runExtraction } from "@/lib/ai-extraction";
+
+const extractionSchema = {
+  type: "object",
+  properties: {
+    type: {
+      type: "string",
+      enum: [
+        "income",
+        "expense",
+        "transfer",
+        "refund",
+      ],
+    },
+    amount: {
+      type: "number",
+    },
+    merchant: {
+      type: "string",
+    },
+    description: {
+      type: "string",
+    },
+    category: {
+      type: "string",
+    },
+    date: {
+      type: "string",
+    },
+  },
+  required: [
+    "type",
+    "amount",
+    "merchant",
+    "description",
+    "category",
+    "date",
+  ],
+  additionalProperties: false,
+};
 
 export async function POST(request: Request) {
   try {
-    // 1. Check API Key
-    const apiKey = process.env.GROQ_API_KEY;
+    // 1. Check that at least one AI provider key exists
+    const hasProvider =
+      process.env.ILMU_API_KEY?.trim() || process.env.GROQ_API_KEY?.trim();
 
-    if (!apiKey) {
+    if (!hasProvider) {
       return NextResponse.json(
-        { error: "Groq API Key is missing." },
+        { error: "No AI provider API key is configured." },
         { status: 500 }
       );
     }
@@ -36,19 +76,8 @@ export async function POST(request: Request) {
       day: "2-digit",
     }).format(new Date());
 
-    // 4. Connect to Groq
-    const groq = new Groq({
-      apiKey: apiKey,
-    });
-
-    // 5. Ask AI to extract transaction details
-    const response = await groq.chat.completions.create({
-      model: "openai/gpt-oss-20b",
-
-      messages: [
-        {
-          role: "system",
-          content: `
+    // 4. Ask AI to extract transaction details (ILMU first, Groq fallback)
+    const systemPrompt = `
 You are MoneyOne, an intelligent personal finance assistant.
 
 Your task is to extract ONE transaction from the user's transcript.
@@ -71,71 +100,24 @@ Rules:
 - Keep the description short and meaningful.
 - If information is uncertain, do not invent details.
 - Return only the requested structured data.
-          `,
-        },
-        {
-          role: "user",
-          content: transcript,
-        },
-      ],
+          `;
 
-      response_format: {
-        type: "json_schema",
-        json_schema: {
-          name: "moneyone_transaction",
-          strict: true,
-          schema: {
-            type: "object",
-            properties: {
-              type: {
-                type: "string",
-                enum: [
-                  "income",
-                  "expense",
-                  "transfer",
-                  "refund",
-                ],
-              },
-              amount: {
-                type: "number",
-              },
-              merchant: {
-                type: "string",
-              },
-              description: {
-                type: "string",
-              },
-              category: {
-                type: "string",
-              },
-              date: {
-                type: "string",
-              },
-            },
-            required: [
-              "type",
-              "amount",
-              "merchant",
-              "description",
-              "category",
-              "date",
-            ],
-            additionalProperties: false,
-          },
-        },
-      },
+    const extraction = await runExtraction({
+      systemPrompt,
+      userText: transcript,
+      schemaName: "moneyone_transaction",
+      schema: extractionSchema,
+      // ILMU text model for transcripts; Groq text model as fallback
+      ilmuModel: "ilmu-mini-v3.3",
+      groqModel: "openai/gpt-oss-20b",
+      temperature: 0.2,
+      maxTokens: 4096,
     });
 
-    // 6. Convert AI response into JSON
-    const content = response.choices[0]?.message?.content;
+    // 5. Convert AI response into JSON
+    const transaction = JSON.parse(extraction.content);
 
-    if (!content) {
-      throw new Error("AI returned an empty response.");
-    }
-
-    const transaction = JSON.parse(content);
-
-    // 7. Send transaction back to frontend
+    // 6. Send transaction back to frontend
     return NextResponse.json({
       success: true,
       transaction: transaction,
