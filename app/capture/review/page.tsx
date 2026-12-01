@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CATEGORIES_BY_TYPE } from "@/lib/categories";
 import { useRouter } from "next/navigation";
 import type { Transaction } from "@/components/moneyone/types/transaction";
 
@@ -12,6 +13,13 @@ export default function ReviewPage() {
   const [transaction, setTransaction] = useState<Transaction | null>(null);
   const [isExtracting, setIsExtracting] = useState(false);
   const [extractionError, setExtractionError] = useState("");
+  // Snapshot of the transcript the last extraction ran on. When the
+  // user edits the transcript afterwards, Re-run becomes available.
+  const [extractedFrom, setExtractedFrom] = useState("");
+
+  // true once the user edits the transcript after the last extraction
+  const transcriptEdited =
+    transcript.trim() !== extractedFrom && !isExtracting;
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
 
@@ -25,8 +33,18 @@ export default function ReviewPage() {
     }
   }, []);
 
+  // Auto-start extraction as soon as the transcript is loaded,
+  // so the user never has to press an extra button.
+  useEffect(() => {
+    if (transcript.trim() && !transaction && !isExtracting && !extractionError) {
+      handleExtraction();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [transcript]);
+
     const handleExtraction = async () => {
   if (!transcript.trim()) return;
+  setExtractedFrom(transcript);
 
   setIsExtracting(true);
   setExtractionError("");
@@ -123,18 +141,14 @@ const handleSave = async () => {
         </button>
 
         <div className="mb-8">
-          <p className="text-xs font-extrabold tracking-[0.2em] text-[#F29979]">
-            SMART CAPTURE
-          </p>
-
-          <h1 className="mt-2 text-3xl font-extrabold md:text-4xl">
-            Let's review your entry. ✨
+          <h1 className="flex items-center gap-3 pl-2 text-3xl font-extrabold md:text-4xl">
+            Review Entry
+            <img
+              src="/images/icons/review.png"
+              alt=""
+              className="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12"
+            />
           </h1>
-
-          <p className="mt-3 max-w-[580px] text-sm leading-6 text-[#938983]">
-            Here's what MoneyOne received from your voice.
-            Check your transcript before we extract the transaction details.
-          </p>
         </div>
 
         {/* Original Transcript */}
@@ -158,9 +172,6 @@ const handleSave = async () => {
             className="w-full resize-none rounded-2xl border border-[#F1EAE5] bg-[#FFFDFC] p-4 text-sm leading-7 outline-none transition focus:border-[#F29979]"
           />
 
-          <p className="mt-2 text-xs text-[#AAA09A]">
-            You can correct any mistakes before continuing.
-          </p>
 
         </section>
 
@@ -171,17 +182,9 @@ const handleSave = async () => {
         {transaction ? (
         <section className="mt-6 rounded-[28px] border border-[#F1EAE5] bg-white p-6 shadow-[0_8px_30px_rgba(70,50,40,0.05)] md:p-8">
             <div className="mb-6">
-            <p className="text-xs font-extrabold tracking-[0.2em] text-[#F29979]">
-                EXTRACTION RESULT
-            </p>
-
-            <h2 className="mt-2 text-xl font-extrabold">
-                Transaction Details ✨
+            <h2 className="text-xl font-extrabold">
+                Extracted Details
             </h2>
-
-            <p className="mt-2 text-sm text-[#938983]">
-                Review and correct the extracted information.
-            </p>
             </div>
 
             {/* Transaction Type */}
@@ -255,7 +258,7 @@ const handleSave = async () => {
             <label className="mb-2 block text-sm font-bold">
             Category
             </label>
-            <input
+            <select
             value={transaction.category}
             onChange={(event) =>
                 setTransaction({
@@ -264,7 +267,15 @@ const handleSave = async () => {
                 })
             }
             className="mb-5 w-full rounded-xl border border-[#F1EAE5] bg-[#FFFDFC] p-3 text-sm outline-none focus:border-[#F29979]"
-            />
+            >
+            {(CATEGORIES_BY_TYPE[transaction.type] ??
+                CATEGORIES_BY_TYPE.expense
+            ).map((option) => (
+                <option key={option} value={option}>
+                {option}
+                </option>
+            ))}
+            </select>
 
             {/* Date */}
             <label className="mb-2 block text-sm font-bold">
@@ -282,33 +293,8 @@ const handleSave = async () => {
             className="w-full rounded-xl border border-[#F1EAE5] bg-[#FFFDFC] p-3 text-sm outline-none focus:border-[#F29979]"
             />
 
-            <p className="mt-5 text-xs text-[#AAA09A]">
-            All extracted fields can be edited before saving.
-            </p>
         </section>
-        ) : (
-        <section className="mt-6 rounded-[28px] border border-dashed border-[#E8DCD4] bg-[#FFFDFC] p-6 md:p-8">
-            <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F0EAF9] text-xl">
-                ✨
-            </span>
-
-            <div>
-                <h2 className="font-extrabold">
-                AI Transaction Extraction
-                </h2>
-                <p className="mt-1 text-xs text-[#938983]">
-                Waiting for extraction
-                </p>
-            </div>
-            </div>
-
-            <p className="mt-5 text-sm leading-6 text-[#938983]">
-            MoneyOne will identify the amount, merchant,
-            date, category and transaction type from your transcript.
-            </p>
-        </section>
-        )}
+        ) : null}
 
         {extractionError && (
             <div className="mt-5 rounded-2xl border border-red-200 bg-red-50 p-4">
@@ -338,13 +324,6 @@ const handleSave = async () => {
     {/* Actions */}
     <div className="mt-7 flex flex-col gap-3 sm:flex-row">
 
-    <button
-        type="button"
-        onClick={() => router.push("/capture/voice")}
-        className="flex-1 rounded-full border border-[#F1EAE5] bg-white py-4 text-sm font-extrabold text-[#746B65] transition hover:bg-[#FFFDFC]"
-    >
-        Back to Voice
-    </button>
 
     {!transaction ? (
         <button
@@ -353,11 +332,19 @@ const handleSave = async () => {
         onClick={handleExtraction}
         className="flex-1 rounded-full bg-gradient-to-r from-[#F29979] to-[#ED896C] py-4 text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(242,153,121,0.25)] transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40"
         >
-        {isExtracting
-            ? "✨ AI is analyzing..."
-            : "Continue to Extraction →"}
+        {isExtracting ? "✨ AI is analyzing..." : "Re-run Extraction"}
         </button>
     ) : (
+        <>
+        {transcriptEdited && !isExtracting && (
+            <button
+            type="button"
+            onClick={handleExtraction}
+            className="flex-1 rounded-full border border-[#F29979]/60 bg-white py-4 text-sm font-extrabold text-[#C77C62] transition hover:bg-[#FDF0EA] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+            Re-run Extraction
+            </button>
+        )}
         <button
         type="button"
         onClick={handleSave}
@@ -368,6 +355,7 @@ const handleSave = async () => {
             ? "Saving Transaction..."
             : "✓ Confirm Transaction"}
         </button>
+        </>
     )}
 
     </div>

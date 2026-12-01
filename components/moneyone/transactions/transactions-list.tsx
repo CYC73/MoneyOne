@@ -467,11 +467,8 @@ const months = Array.from(
           <div className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[32px] border border-white/70 bg-[#FFF9F5] p-5 shadow-[0_24px_80px_rgba(52,48,46,0.2)] sm:p-7">
             <div className="mb-5 flex items-center justify-between">
               <div>
-                <p className="text-[10px] font-extrabold tracking-[0.2em] text-[#D18A70]">
-                  MONEYONE · TRANSACTION STUDIO
-                </p>
                 <h2 className="mt-1 text-2xl font-extrabold text-[#34302E]">
-                  Edit your record ✨
+                  Edit your record
                 </h2>
               </div>
 
@@ -561,13 +558,27 @@ const months = Array.from(
 
               <div>
                 <label className="mb-2 block text-xs font-extrabold tracking-wide text-[#938983]">
-                  MERCHANT / DESCRIPTION
+                  MERCHANT
                 </label>
                 <input
                   type="text"
                   value={formData.merchant}
                   onChange={(event) =>
                     updateField("merchant", event.target.value)
+                  }
+                  className="w-full rounded-2xl border border-[#F1EAE5] bg-white px-4 py-3 text-sm font-semibold text-[#34302E] outline-none focus:border-[#F29979] focus:ring-4 focus:ring-[#F29979]/10"
+                />
+              </div>
+
+              <div>
+                <label className="mb-2 block text-xs font-extrabold tracking-wide text-[#938983]">
+                  DESCRIPTION
+                </label>
+                <input
+                  type="text"
+                  value={formData.description}
+                  onChange={(event) =>
+                    updateField("description", event.target.value)
                   }
                   className="w-full rounded-2xl border border-[#F1EAE5] bg-white px-4 py-3 text-sm font-semibold text-[#34302E] outline-none focus:border-[#F29979] focus:ring-4 focus:ring-[#F29979]/10"
                 />
@@ -628,7 +639,7 @@ const months = Array.from(
               }
               className="mt-6 w-full rounded-2xl bg-gradient-to-r from-[#F5A98B] to-[#ED896C] px-4 py-4 font-extrabold text-white shadow-[0_8px_20px_rgba(242,153,121,0.3)] transition hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {isSaving ? "Saving Changes..." : "Save Changes ✨"}
+              {isSaving ? "Saving Changes..." : "Save Changes"}
             </button>
             <button
                 type="button"
@@ -639,12 +650,9 @@ const months = Array.from(
                 disabled={isSaving || isDeleting}
                 className="mt-3 w-full rounded-2xl border border-[#F2D5CC] bg-[#FFF8F5] px-5 py-3 text-sm font-bold text-[#D97961] transition hover:bg-[#FDEBE5] disabled:opacity-50"
                 >
-                🗑️ Move to Bin
+                Move to Bin
             </button>
 
-            <p className="mt-3 text-center text-[10px] text-[#B5AAA3]">
-              Your money trail, your control ♡
-            </p>
           </div>
         </div>
       )}

@@ -147,18 +147,9 @@ export default function VoicePage() {
         </button>
 
         <div className="mb-8">
-          <p className="text-xs font-extrabold tracking-[0.2em] text-[#F29979]">
-            SMART CAPTURE
-          </p>
-
-          <h1 className="mt-2 text-3xl font-extrabold md:text-4xl">
-            Just say it. 🎙️
+          <h1 className="pl-2 text-3xl font-extrabold md:text-4xl">
+            Voice Entry
           </h1>
-
-          <p className="mt-3 max-w-[580px] text-sm leading-6 text-[#938983]">
-            Tell MoneyOne about your income or spending.
-            Speak naturally, just like telling a friend.
-          </p>
         </div>
 
         {/* Voice Recorder */}
@@ -173,9 +164,11 @@ export default function VoicePage() {
                   : "bg-[#FDF0EA] shadow-[0_8px_30px_rgba(242,153,121,0.12)]"
               }`}
             >
-              <span className="text-6xl">
-                {isListening ? "🎙️" : "🎤"}
-              </span>
+              <img
+                src="/images/icons/nav-voice.png"
+                alt=""
+                className="h-20 w-20 object-contain"
+              />
             </div>
 
             <h2 className="mt-7 text-xl font-extrabold">
@@ -204,7 +197,7 @@ export default function VoicePage() {
               >
                 <option value="en-MY">English</option>
                 <option value="ms-MY">Bahasa Melayu</option>
-                <option value="zh-CN">中文 Mandarin</option>
+                <option value="zh-CN">Mandarin</option>
               </select>
             </div>
 
@@ -254,9 +247,6 @@ export default function VoicePage() {
               className="w-full resize-none rounded-2xl border border-[#F1EAE5] bg-[#FFFDFC] p-4 text-sm leading-7 outline-none transition focus:border-[#F29979]"
             />
 
-            <p className="mt-2 text-xs text-[#AAA09A]">
-              You can edit the transcript before continuing.
-            </p>
 
           </div>
 

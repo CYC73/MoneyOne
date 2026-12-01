@@ -1,6 +1,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { normalizeCategory } from "@/lib/categories";
+import { dedupeDescription } from "@/lib/text";
 import { NextResponse } from "next/server";
 
 
@@ -105,7 +106,7 @@ export async function POST(request: Request) {
       type: transaction.type,
       amount: transaction.amount,
       merchant: transaction.merchant.trim(),
-      description: transaction.description.trim(),
+      description: dedupeDescription(transaction.merchant, transaction.description),
       category: normalizeCategory(transaction.category),
       date: transaction.date,
       confidence: transaction.confidence,
