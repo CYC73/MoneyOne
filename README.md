@@ -54,5 +54,4 @@ Built for a 7-day hackathon by a solo student developer.
 
    Open [http://localhost:3000](http://localhost:3000).
 
-Deploy test
 
