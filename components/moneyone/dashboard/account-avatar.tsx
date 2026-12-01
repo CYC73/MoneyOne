@@ -2,11 +2,9 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export function AccountAvatar() {
-  const router = useRouter();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const handleLogout = async () => {
@@ -14,8 +12,10 @@ export function AccountAvatar() {
       setIsLoggingOut(true);
       const supabase = createClient();
       await supabase.auth.signOut();
-      router.push("/auth/login");
-      router.refresh();
+      // Full page navigation (not router.push) so the dashboard is
+      // re-rendered fresh on next visit instead of restored from the
+      // client router cache with stale component state.
+      window.location.href = "/auth/login";
     } catch (error) {
       console.error("Logout failed:", error);
       setIsLoggingOut(false);
