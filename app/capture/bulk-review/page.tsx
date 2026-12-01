@@ -7,9 +7,14 @@ import { CATEGORIES_BY_TYPE } from "@/lib/categories";
 import type { Transaction } from "@/components/moneyone/types/transaction";
 
 export default function BulkReviewPage() {
+  useEffect(() => {
+    setBackHref(sessionStorage.getItem("moneyone_bulk_review_origin") ?? "/capture/upload");
+  }, []);
   const router = useRouter();
 
   const [transactions, setTransactions] = useState<Transaction[]>([]);
+  // Where the user came from (upload or scan) — used by the back button.
+  const [backHref, setBackHref] = useState("/capture/upload");
   const [isLoading, setIsLoading] = useState(true);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [editForm, setEditForm] = useState<Transaction | null>(null);
@@ -172,19 +177,21 @@ export default function BulkReviewPage() {
 
         <button
           type="button"
-          onClick={() => router.push("/capture/upload")}
+          onClick={() => router.push(backHref)}
           className="mb-6 text-sm font-bold text-[#938983]"
         >
-          ← Back to Upload
+          ← Back
         </button>
 
-        <h1 className="text-2xl font-extrabold text-[#34302E]">
-          Review Your Records 📋
+        <h1 className="flex items-center gap-3 text-2xl font-extrabold text-[#34302E]">
+          Review Your Records
+          <img
+            src="/images/icons/review.png"
+            alt=""
+            className="h-10 w-10 shrink-0 object-contain"
+          />
         </h1>
 
-        <p className="mt-2 text-sm text-[#938983]">
-          Check your AI-extracted transactions before saving them.
-        </p>
 
         {isLoading ? (
           <p className="mt-8 text-center text-sm text-[#938983]">
@@ -375,7 +382,7 @@ export default function BulkReviewPage() {
             onClick={() => handleEdit(index)}
             className="rounded-lg bg-[#FDF0EA] px-4 py-2 text-xs font-bold text-[#A95F46]"
         >
-            ✏️ Edit
+            Edit
         </button>
 
         <button
@@ -383,7 +390,7 @@ export default function BulkReviewPage() {
             onClick={() => handleDelete(index)}
             className="rounded-lg bg-red-50 px-4 py-2 text-xs font-bold text-red-500"
         >
-            🗑️ Delete
+            Delete
         </button>
         </div>
       </div>
@@ -407,7 +414,7 @@ export default function BulkReviewPage() {
             >
               {isSaving
                 ? "Saving Transactions..."
-                : `✓ Confirm All (${transactions.length})`}
+                : `Confirm All (${transactions.length})`}
             </button>
 
           </div>        

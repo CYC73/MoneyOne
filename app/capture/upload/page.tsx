@@ -619,6 +619,7 @@ export default function UploadPage() {
           type="button"
           onClick={() => {
             if (extractedTransactions.length > 0) {
+              sessionStorage.setItem("moneyone_bulk_review_origin", "/capture/upload");
               router.push("/capture/bulk-review");
             } else {
               handleExtract();

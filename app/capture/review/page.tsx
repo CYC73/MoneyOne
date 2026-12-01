@@ -108,6 +108,14 @@ const handleSave = async () => {
     // Remove the temporary voice transcript
     sessionStorage.removeItem("moneyone_voice_transcript");
 
+    // Stash duplicate warnings so the transactions page can show them
+    if (data.duplicateWarnings) {
+      sessionStorage.setItem(
+        "moneyone_duplicate_warnings",
+        JSON.stringify(data.duplicateWarnings)
+      );
+    }
+
     // Go to Transactions page
     router.push("/transactions");
     router.refresh();

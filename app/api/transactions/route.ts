@@ -1,7 +1,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { normalizeCategory } from "@/lib/categories";
-import { dedupeDescription } from "@/lib/text";
+import { dedupeDescription, findDuplicateWarnings } from "@/lib/text";
 import { NextResponse } from "next/server";
 
 
@@ -112,6 +112,15 @@ export async function POST(request: Request) {
       confidence: transaction.confidence,
     }));
 
+    // 5.5 Semantic duplicate check: warn (do not block) about records
+    // that match an existing transaction on type + merchant + amount
+    // within a 30-day window.
+    const duplicateWarnings = await findDuplicateWarnings(
+      supabase,
+      user.id,
+      records
+    );
+
     // 6. Save all records in one Supabase request
     const { data, error } = await supabase
       .from("transactions")
@@ -127,18 +136,20 @@ export async function POST(request: Request) {
       );
     }
 
-    // 7. Return saved transactions
+    // 7. Return saved transactions (with duplicate warnings if any)
     if (isBulk) {
       return NextResponse.json({
         success: true,
         count: data.length,
         transactions: data,
+        duplicateWarnings: duplicateWarnings.length > 0 ? duplicateWarnings : undefined,
       });
     }
 
     return NextResponse.json({
       success: true,
       transaction: data[0],
+      duplicateWarnings: duplicateWarnings.length > 0 ? duplicateWarnings : undefined,
     });
 
   } catch (error) {

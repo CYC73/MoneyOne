@@ -12,6 +12,7 @@ export default function ManualPage() {
 
   const [type, setType] = useState<TransactionType>("expense");
   const [amount, setAmount] = useState("");
+  const [merchant, setMerchant] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("Food & Dining");
   const [date, setDate] = useState("");
@@ -27,7 +28,6 @@ export default function ManualPage() {
 
     setDate(localDate);
     }, []);
-  const [notes, setNotes] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
 
@@ -49,8 +49,8 @@ export default function ManualPage() {
   const transaction = {
     type,
     amount: Number(amount),
-    merchant: description.trim(),
-    description: description.trim(),
+    merchant: merchant.trim() || description.trim(),
+    description: description.trim() || merchant.trim(),
     category,
     date,
   };
@@ -99,17 +99,14 @@ export default function ManualPage() {
         </button>
 
         <div className="mb-8">
-          <p className="text-xs font-extrabold tracking-[0.2em] text-[#F29979]">
-            SMART CAPTURE
-          </p>
-
-          <h1 className="mt-2 text-3xl font-extrabold md:text-4xl">
-            Add a transaction ✨
+          <h1 className="flex items-center gap-3 pl-2 text-3xl font-extrabold md:text-4xl">
+            Manual Entry
+            <img
+              src="/images/icons/manual.png"
+              alt=""
+              className="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12"
+            />
           </h1>
-
-          <p className="mt-3 text-sm leading-6 text-[#938983]">
-            Keep track of every money movement, one entry at a time.
-          </p>
         </div>
 
         <form
@@ -124,10 +121,10 @@ export default function ManualPage() {
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {[
-                { id: "expense", label: "Expense", emoji: "🛍️" },
-                { id: "income", label: "Income", emoji: "💰" },
-                { id: "transfer", label: "Transfer", emoji: "🔄" },
-                { id: "refund", label: "Refund", emoji: "↩️" },
+                { id: "expense", label: "Expense", icon: "/images/icons/expenses.png" },
+                { id: "income", label: "Income", icon: "/images/icons/income.png" },
+                { id: "transfer", label: "Transfer", icon: "/images/icons/type-transfer.png" },
+                { id: "refund", label: "Refund", icon: "/images/icons/type-refund.png" },
               ].map((item) => (
                 <button
                   key={item.id}
@@ -139,7 +136,9 @@ export default function ManualPage() {
                       : "border-[#F1EAE5] bg-white hover:bg-[#FFF9F6]"
                   }`}
                 >
-                  <span className="block text-2xl">{item.emoji}</span>
+                  <span className="mx-auto flex h-9 w-9 items-center justify-center">
+                    <img src={item.icon} alt="" className="h-9 w-9 object-contain" />
+                  </span>
                   <span className="mt-1 block text-xs font-extrabold">
                     {item.label}
                   </span>
@@ -172,21 +171,37 @@ export default function ManualPage() {
             </div>
           </section>
 
-          {/* Description */}
-          <section>
-            <label className="mb-2 block text-sm font-extrabold">
-              Merchant / Description
-            </label>
+          {/* Merchant & Description */}
+          <div className="grid gap-5 sm:grid-cols-2">
+            <section>
+              <label className="mb-2 block text-sm font-extrabold">
+                Merchant
+              </label>
 
-            <input
-              type="text"
-              required
-              value={description}
-              onChange={(event) => setDescription(event.target.value)}
-              placeholder="e.g. Lunch at McDonald's"
-              className="w-full rounded-2xl border border-[#F1EAE5] bg-[#FFFDFC] px-4 py-3 text-sm outline-none transition focus:border-[#F29979]"
-            />
-          </section>
+              <input
+                type="text"
+                required
+                value={merchant}
+                onChange={(event) => setMerchant(event.target.value)}
+                placeholder="e.g. McDonald's"
+                className="w-full rounded-2xl border border-[#F1EAE5] bg-[#FFFDFC] px-4 py-3 text-sm outline-none transition focus:border-[#F29979]"
+              />
+            </section>
+
+            <section>
+              <label className="mb-2 block text-sm font-extrabold">
+                Description
+              </label>
+
+              <input
+                type="text"
+                value={description}
+                onChange={(event) => setDescription(event.target.value)}
+                placeholder="e.g. Lunch with friends"
+                className="w-full rounded-2xl border border-[#F1EAE5] bg-[#FFFDFC] px-4 py-3 text-sm outline-none transition focus:border-[#F29979]"
+              />
+            </section>
+          </div>
 
           {/* Category & Date */}
           <div className="grid gap-5 sm:grid-cols-2">
@@ -223,20 +238,7 @@ export default function ManualPage() {
             </section>
           </div>
 
-          {/* Notes */}
-          <section>
-            <label className="mb-2 block text-sm font-extrabold">
-              Notes <span className="font-normal text-[#AAA09A]">(Optional)</span>
-            </label>
 
-            <textarea
-              value={notes}
-              onChange={(event) => setNotes(event.target.value)}
-              placeholder="Add extra details..."
-              rows={3}
-              className="w-full resize-none rounded-2xl border border-[#F1EAE5] bg-[#FFFDFC] px-4 py-3 text-sm outline-none transition focus:border-[#F29979]"
-            />
-          </section>
 
           {/* Submit */}
           {saveError && (
@@ -254,7 +256,7 @@ export default function ManualPage() {
             }
             className="w-full rounded-full bg-gradient-to-r from-[#F29979] to-[#ED896C] py-4 text-sm font-extrabold text-white shadow-[0_8px_20px_rgba(242,153,121,0.25)] transition hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0"
           >
-            {isSaving ? "Saving Transaction..." : "Save Transaction ✓"}
+            {isSaving ? "Saving Transaction..." : "Save Transaction"}
           </button>
 
         </form>

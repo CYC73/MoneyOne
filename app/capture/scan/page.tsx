@@ -262,6 +262,7 @@ export default function ScanReceiptPage() {
         URL.revokeObjectURL(previewUrl);
       }
 
+      sessionStorage.setItem("moneyone_bulk_review_origin", "/capture/scan");
       router.push("/capture/bulk-review");
     } catch (error) {
       console.error("Receipt extraction error:", error);
@@ -292,18 +293,14 @@ export default function ScanReceiptPage() {
             ← Back
           </button>
 
-          <p className="mb-2 text-xs font-extrabold tracking-[0.2em] text-[#D97857]">
-            SMART CAPTURE
-          </p>
-
-          <h1 className="text-3xl font-extrabold text-[#453B35]">
-            Scan Receipt 📷
+          <h1 className="flex items-center gap-3 pl-2 text-3xl font-extrabold text-[#453B35]">
+            Scan Receipt
+            <img
+              src="/images/icons/nav-scan.png"
+              alt=""
+              className="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12"
+            />
           </h1>
-
-          <p className="mt-2 text-sm leading-relaxed text-[#968A82]">
-            Capture your physical receipts and let MoneyOne
-            automatically organise your transactions.
-          </p>
         </div>
 
         {/* Camera / Photo Preview */}
@@ -326,7 +323,13 @@ export default function ScanReceiptPage() {
 
                 {!isCameraReady && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-                    <div className="mb-5 text-6xl">📷</div>
+                    <div className="mb-5">
+                      <img
+                        src="/images/icons/scan-focus.png"
+                        alt=""
+                        className="mx-auto h-24 w-24 object-contain"
+                      />
+                    </div>
 
                     <h2 className="text-lg font-bold text-white">
                       Ready to scan?
@@ -410,20 +413,7 @@ export default function ScanReceiptPage() {
           </div>
         )}
 
-        {/* Instructions */}
-        {!previewUrl && (
-          <div className="mt-5 rounded-2xl bg-white p-4">
-            <p className="mb-2 text-sm font-bold text-[#62574F]">
-              📌 Scanning Tips
-            </p>
 
-            <ul className="space-y-1 text-xs leading-relaxed text-[#968A82]">
-              <li>• Place your receipt on a flat surface.</li>
-              <li>• Make sure the receipt is fully visible.</li>
-              <li>• Avoid shadows and blurry images.</li>
-            </ul>
-          </div>
-        )}
 
         {/* Action Buttons */}
         <div className="mt-6 flex flex-col gap-3">
@@ -437,7 +427,7 @@ export default function ScanReceiptPage() {
             >
               {isStartingCamera
                 ? "Starting Camera..."
-                : "Start Camera 📷"}
+                : "Start Camera"}
             </button>
           )}
 
@@ -462,7 +452,7 @@ export default function ScanReceiptPage() {
               >
                 {isProcessing
                   ? "Extracting Transactions..."
-                  : "Confirm & Extract ✨"}
+                  : "Confirm & Extract"}
               </button>
 
               <button
@@ -471,7 +461,7 @@ export default function ScanReceiptPage() {
                 disabled={isProcessing}
                 className="w-full rounded-2xl border border-[#EADBD2] bg-white px-6 py-4 text-sm font-bold text-[#8F8178] transition hover:bg-[#FFF3ED] disabled:opacity-50"
               >
-                Retake Photo ↻
+                Retake Photo
               </button>
             </>
           )}
@@ -483,16 +473,12 @@ export default function ScanReceiptPage() {
               onClick={handleRetake}
               className="w-full rounded-2xl bg-gradient-to-r from-[#F8B69C] to-[#ED896C] px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-[#ED896C]/20 transition hover:scale-[1.01]"
             >
-              Retake Photo 📷
+              Retake Photo
             </button>
           )}
 
         </div>
 
-        <p className="mt-5 text-center text-[11px] leading-relaxed text-[#B0A49C]">
-          Your captured receipt will be analysed by MoneyOne AI.
-          You can review the extracted information before saving.
-        </p>
 
       </div>
     </main>

@@ -1,6 +1,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { TransactionsList } from "@/components/moneyone/transactions/transactions-list";
+import { DuplicateWarningsBanner } from "@/components/moneyone/transactions/duplicate-warnings-banner";
 import { AppShell } from "@/components/moneyone/layout/app-shell";
 
 export const instant = false;
@@ -44,6 +45,8 @@ export default async function TransactionsPage() {
             />
           </div>
 
+          {/* Possible duplicate warnings (shown once after capture save) */}
+          <DuplicateWarningsBanner />
           {/* Transactions Section */}
           <section className="mt-8 rounded-[28px] border border-[#F1EAE5] bg-white p-5 sm:p-6">
 

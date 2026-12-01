@@ -41,3 +41,55 @@ export function dedupeDescription(
   // Capitalize first letter for consistency.
   return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
 }
+
+type DuplicateCheckRecord = {
+  type: string;
+  amount: number;
+  merchant: string;
+  date: string;
+};
+
+/**
+ * Semantic duplicate detection: flags new records that closely match an
+ * existing confirmed transaction (same type, merchant, amount within a
+ * 30-day window). Returns human-readable warnings; does NOT block saving.
+ */
+export async function findDuplicateWarnings(
+  supabase: any,
+  userId: string,
+  records: DuplicateCheckRecord[]
+): Promise<string[]> {
+  const warnings: string[] = [];
+  if (records.length === 0) return warnings;
+
+  // Widen the date window by 30 days on both ends for one range query.
+  const dates = records.map((r) => r.date).sort();
+  const from = new Date(dates[0]);
+  from.setDate(from.getDate() - 30);
+  const to = new Date(dates[dates.length - 1]);
+  to.setDate(to.getDate() + 30);
+
+  const { data: existing, error } = await supabase
+    .from("transactions")
+    .select("type, amount, merchant, date")
+    .eq("user_id", userId)
+    .gte("date", from.toISOString().slice(0, 10))
+    .lte("date", to.toISOString().slice(0, 10));
+
+  if (error || !existing) return warnings;
+
+  for (const record of records) {
+    const match = existing.find((item: any) =>
+      item.type === record.type &&
+      Number(item.amount) === Number(record.amount) &&
+      (item.merchant ?? "").toLowerCase() ===
+        record.merchant.toLowerCase()
+    );
+    if (match) {
+      warnings.push(
+        `Possible duplicate: ${record.merchant} — ${record.type} ${record.amount} on ${record.date} (already recorded on ${match.date})`
+    );
+    }
+  }
+  return warnings;
+}
