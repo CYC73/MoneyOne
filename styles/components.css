@@ -52,6 +52,41 @@
    MONEYONE 3D ANIMATED WALLET
 ========================================= */
 
+
+/* Card content: flow layout inside the card face, so text always
+   sits inside the card no matter how it is transformed. */
+.mo-wallet-content {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 28px 26px 0 30px;
+}
+
+.mo-wallet-brand {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  color: rgba(117, 75, 61, 0.72);
+}
+
+.mo-wallet-balance p {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: rgba(117, 75, 61, 0.7);
+}
+
+.mo-wallet-balance h2 {
+  margin-top: 7px;
+  font-size: clamp(22px, 4vw, 30px);
+  font-weight: 1000;
+  letter-spacing: -1px;
+  color: #754B3D;
+}
+
 .mo-wallet-shadow {
   position: absolute;
   bottom: 23px;
@@ -136,41 +171,7 @@
 }
 
 /* Wallet Brand */
-.mo-wallet-brand {
-  position: absolute;
-  z-index: 3;
-  top: 30px;
-  left: 30px;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 2.5px;
-  color: rgba(117, 75, 61, 0.72);
-}
-
 /* Balance */
-.mo-wallet-balance {
-  position: absolute;
-  z-index: 4;
-  top: 75px;
-  left: 30px;
-}
-
-.mo-wallet-balance p {
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: rgba(117, 75, 61, 0.7);
-}
-
-.mo-wallet-balance h2 {
-  margin-top: 7px;
-  font-size: clamp(22px, 4vw, 30px);
-  font-weight: 1000;
-  letter-spacing: -1px;
-  color: #754B3D;
-  text-shadow: 0 2px 1px rgba(255, 255, 255, 0.35);
-}
-
 /* Front Pocket */
 .mo-wallet-pocket {
   position: absolute;
@@ -306,22 +307,6 @@
   .mo-wallet-3d {
     width: 92%;
     height: 200px;
-  }
-
-  .mo-wallet-brand {
-    top: 18px;
-    left: 16px;
-    font-size: 8px;
-  }
-
-  .mo-wallet-balance {
-    top: 52px;
-    left: 16px;
-  }
-
-  .mo-wallet-balance h2 {
-    font-size: 21px;
-    letter-spacing: -0.5px;
   }
 
   .mo-wallet-depth {
@@ -823,7 +808,7 @@
 @keyframes mo-buddy-hop {
   0%    { transform: translateY(0) scale(1, 1); }
   12%   { transform: translateY(2px) scale(1.08, 0.9); }
-  30%   { transform: translateY(-14px) scale(0.96, 1.06); }
+  30%   { transform: translateY(-8px) scale(0.96, 1.06); }
   55%   { transform: translateY(0) scale(1, 1); }
   62%   { transform: translateY(2px) scale(1.06, 0.92); }
   72%   { transform: translateY(0) scale(1, 1); }

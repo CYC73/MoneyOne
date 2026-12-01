@@ -125,7 +125,7 @@ export default async function WalletPage({
         >
 
           {/* Page Header */}
-          <div className="mb-8 flex items-center justify-between gap-3">
+          <div className="mb-10 flex items-center gap-3">
             <h1 className="flex items-center gap-3 text-3xl font-extrabold text-[#34302E] sm:text-4xl">
               <span
                 aria-hidden="true"
@@ -133,8 +133,8 @@ export default async function WalletPage({
               />
               Wallet
             </h1>
-            {/* Mascot beside the title on mobile (corner version on desktop) */}
-            <MascotBuddy variant="inline" />
+            {/* Mascot right beside the title on mobile (corner version on desktop) */}
+            <span className="ml-6"><MascotBuddy variant="inline" /></span>
           </div>
 
           {/* Wallet + Financial Overview */}
@@ -148,8 +148,8 @@ export default async function WalletPage({
               <div className="pointer-events-none absolute -bottom-20 left-1/4 h-64 w-64 rounded-full bg-[#E9A58D]/30 blur-3xl" />
 
               {/* Wallet Header */}
-              <div className="relative z-10 flex items-start justify-between">
-                <div>
+              <div className="relative z-10 flex items-start justify-between gap-3">
+                <div className="min-w-0">
                   <p className="text-sm font-bold text-[#956E60]">
                     YOUR MONEY WALLET
                   </p>
@@ -159,7 +159,7 @@ export default async function WalletPage({
                   </p>
                 </div>
 
-                <span className="rounded-full border border-white/80 bg-white/60 px-3 py-1.5 text-[10px] font-bold text-[#B87961] backdrop-blur-xl">
+                <span className="shrink-0 whitespace-nowrap rounded-full border border-white/80 bg-white/60 px-3 py-1.5 text-[10px] font-bold text-[#B87961] backdrop-blur-xl">
                   ✦ MY WALLET
                 </span>
               </div>
@@ -182,15 +182,17 @@ export default async function WalletPage({
                     {/* Stitching */}
                     <div className="mo-wallet-stitch" />
 
-                    {/* Brand */}
-                    <p className="mo-wallet-brand">
-                      MONEYONE WALLET
-                    </p>
+                    {/* Card content: flow layout so text can never
+                        drift outside the card regardless of transforms */}
+                    <div className="mo-wallet-content">
+                      <p className="mo-wallet-brand">
+                        MONEYONE WALLET
+                      </p>
 
-                    {/* Balance */}
-                    <div className="mo-wallet-balance">
-                      <p>TRACKED BALANCE</p>
-                      <h2>{formatRM(trackedBalance)}</h2>
+                      <div className="mo-wallet-balance">
+                        <p>TRACKED BALANCE</p>
+                        <h2>{formatRM(trackedBalance)}</h2>
+                      </div>
                     </div>
 
                     {/* Front Pocket */}
@@ -240,7 +242,7 @@ export default async function WalletPage({
               <div className="grid grid-cols-2 gap-4">
 
                 {/* Total Income */}
-                <div className="flex flex-col justify-between rounded-[26px] border border-white/70 bg-[#E9F2EB]/80 p-5 shadow-[0_8px_25px_rgba(70,100,75,0.05)] backdrop-blur-xl">
+                <div className="flex flex-col gap-4 rounded-[26px] border border-white/70 bg-[#E9F2EB]/80 p-5 shadow-[0_8px_25px_rgba(70,100,75,0.05)] backdrop-blur-xl">
                   <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/70">
                     {/* Income: sticker icon (AI-generated set) */}
                     <img
@@ -250,7 +252,7 @@ export default async function WalletPage({
                     />
                   </div>
 
-                  <div className="mt-7">
+                  <div>
                     <p className="text-xs font-semibold text-[#688571]">
                       TOTAL INCOME
                     </p>
@@ -262,7 +264,7 @@ export default async function WalletPage({
                 </div>
 
                 {/* Actual Expenses */}
-                <div className="flex flex-col justify-between rounded-[26px] border border-white/70 bg-[#FCE9E2]/80 p-5 shadow-[0_8px_25px_rgba(155,91,67,0.05)] backdrop-blur-xl">
+                <div className="flex flex-col gap-4 rounded-[26px] border border-white/70 bg-[#FCE9E2]/80 p-5 shadow-[0_8px_25px_rgba(155,91,67,0.05)] backdrop-blur-xl">
                   <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/70">
                     {/* Spending: sticker icon (AI-generated set) */}
                     <img
@@ -272,7 +274,7 @@ export default async function WalletPage({
                     />
                   </div>
 
-                  <div className="mt-7">
+                  <div>
                     <p className="text-xs font-semibold text-[#AD7561]">
                       ACTUAL EXPENSES
                     </p>

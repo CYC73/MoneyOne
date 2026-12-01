@@ -55,18 +55,18 @@ export function MascotBuddy({
         type="button"
         onClick={handleClick}
         aria-label={expression.label}
-        className="relative block cursor-pointer lg:hidden"
+        className="relative flex shrink-0 cursor-pointer items-center border-0 bg-transparent p-0 outline-none lg:hidden"
       >
-        {line && (
-          <span className="absolute -top-9 left-1/2 w-max max-w-[160px] -translate-x-1/2 rounded-xl border border-[#F1EAE5] bg-white px-2.5 py-1.5 text-center text-[10px] font-bold text-[#62574F] shadow-[0_6px_16px_rgba(70,50,40,0.12)]">
-            {line}
-          </span>
-        )}
         <img
           src={expression.src}
           alt=""
-          className="mo-buddy h-16 w-16 object-contain drop-shadow-[0_6px_14px_rgba(70,50,40,0.2)]"
+          className="mo-buddy h-[68px] w-[68px] object-contain drop-shadow-[0_6px_14px_rgba(70,50,40,0.2)]"
         />
+        {line && (
+          <span className="absolute left-[72px] top-1/2 w-max max-w-[170px] -translate-y-1/2 rounded-2xl rounded-bl-sm border border-[#F1EAE5] bg-white px-3 py-2 text-left text-[11px] font-bold text-[#62574F] shadow-[0_6px_16px_rgba(70,50,40,0.12)]">
+            {line}
+          </span>
+        )}
       </button>
     );
   }
