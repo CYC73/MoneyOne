@@ -34,22 +34,7 @@ export default function Home() {
               group-data-[sidebar-collapsed=true]:max-w-[1320px]
             "
           >
-            {/* Welcome */}
-            <section className="flex flex-wrap items-end justify-between gap-3 px-2 sm:px-0">
-              <div>
-                <p className="mb-2 text-sm font-medium text-[#D97857]">
-                  YOUR MONEY, YOUR STORY ✨
-                </p>
-                <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
-                  Good evening! 👋
-                </h2>
-                <p className="mt-2 text-sm text-[#938983]">
-                  Let&apos;s see where your money goes.
-                </p>
-              </div>
-            </section>
-
-            {/* Money Island */}
+            {/* Welcome + Money Island */}
             <Suspense
               fallback={
                 <div className="flex min-h-[300px] items-center justify-center text-sm text-[#A49A94]">

@@ -52,7 +52,7 @@ export function MoneyIsland() {
       <div className="mo-island-heading">
         <div>
           <p className="mo-island-eyebrow">
-            YOUR FINANCIAL WORLD
+            YOUR MONEY, YOUR STORY ✨
           </p>
 
           <h2>Explore Your Money Island 🌴</h2>
@@ -64,7 +64,7 @@ export function MoneyIsland() {
       </div>
 
       {/* Island Image + Interactive Hotspots */}
-      <div className="mo-island-image-wrap">
+      <div className="mo-island-image-wrap mo-island-image-fit">
 
         <img
           src="/images/money-island.jpg"

@@ -581,6 +581,21 @@
   border-radius: 24px;
 }
 
+/* Fit the whole (portrait) island image inside a fixed-height viewer so
+   mobile users see the entire island without scrolling a tall image. */
+.mo-island-image-fit {
+  height: min(72vh, 640px);
+  background:
+    radial-gradient(circle at 30% 20%, #FDF0EA 0%, transparent 55%),
+    linear-gradient(180deg, #FFF0C9 0%, #FDF0EA 60%, #F0EAF9 100%);
+}
+
+.mo-island-image-fit .mo-island-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .mo-island-image {
   display: block;
   width: 100%;
