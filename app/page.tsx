@@ -12,7 +12,7 @@ export default function Home() {
         {/* Main Content */}
         <div className="min-w-0 flex-1">
           {/* Header */}
-          <header className="flex items-center justify-between border-b border-[#F1EAE5] bg-white/80 px-6 py-4 transition-all duration-300 sm:px-9 lg:px-12">
+          <header className="flex items-center justify-between border-b border-[#F1EAE5] bg-white/80 px-6 py-4 transition-all duration-300 sm:px-9 lg:justify-end lg:px-12">
             <div className="flex items-center gap-3 lg:hidden">
               <LogoMark size={40} />
               <span className="font-black">MoneyOne</span>

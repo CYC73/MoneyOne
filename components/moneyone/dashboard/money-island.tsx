@@ -23,9 +23,9 @@ const islandPlaces = [
     label: "Transactions",
     description: "Explore and manage all your financial records.",
     href: "/transactions",
-    left: "56%",
+    left: "59%",
     top: "31%",
-    width: "27%",
+    width: "26%",
     height: "14%",
   },
   {
@@ -34,9 +34,9 @@ const islandPlaces = [
     label: "Wallet",
     description: "See your income, spending, cash flow and savings.",
     href: "/wallet",
-    left: "21%",
+    left: "17%",
     top: "52%",
-    width: "27%",
+    width: "25%",
     height: "15%",
   },
 ];
@@ -46,6 +46,34 @@ export function MoneyIsland() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [hovered, setHovered] = useState<string | null>(null);
+  const [navigating, setNavigating] = useState<string | null>(null);
+
+  // Greeting follows the user's real local time instead of a hard-coded line.
+  const greeting = (() => {
+    const hour = new Date().getHours();
+    if (hour < 12) return "Good morning";
+    if (hour < 18) return "Good afternoon";
+    return "Good evening";
+  })();
+
+  const today = new Intl.DateTimeFormat("en-MY", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(new Date());
+
+  const handlePlaceClick = (placeId: string, href: string) => {
+    // Quick zoom-and-fade on the tapped building before navigating,
+    // so the click feels responsive instead of an abrupt page swap.
+    setNavigating(placeId);
+
+    const month = searchParams.get("month");
+    const target = month ? `${href}?month=${month}` : href;
+
+    setTimeout(() => {
+      router.push(target);
+    }, 320);
+  };
 
   return (
     <section className="mo-island-card">
@@ -55,16 +83,22 @@ export function MoneyIsland() {
             YOUR MONEY, YOUR STORY ✨
           </p>
 
-          <h2>Explore Your Money Island 🌴</h2>
+          <h2>
+            {greeting}! 👋
+          </h2>
 
           <p>
-            Choose a building to discover your money story.
+            {today}
           </p>
         </div>
       </div>
 
       {/* Island Image + Interactive Hotspots */}
-      <div className="mo-island-image-wrap mo-island-image-fit">
+      <div
+        className={`mo-island-image-wrap mo-island-image-fit ${
+          navigating ? "is-navigating" : ""
+        }`}
+      >
 
         <img
           src="/images/money-island.jpg"
@@ -77,20 +111,12 @@ export function MoneyIsland() {
           key={place.id}
           type="button"
           aria-label={`Select ${place.name}`}
-          onClick={() => {
-            const month = searchParams.get("month");
-
-            const href = month
-              ? `${place.href}?month=${month}`
-              : place.href;
-
-            router.push(href);
-          }}
+          onClick={() => handlePlaceClick(place.id, place.href)}
           onMouseEnter={() => setHovered(place.id)}
           onMouseLeave={() => setHovered(null)}
           className={`mo-island-hotspot ${
             hovered === place.id ? "is-hovered" : ""
-          }`}
+          } ${navigating === place.id ? "is-navigating" : ""}`}
           data-place={place.id}
           style={{
             left: place.left,
