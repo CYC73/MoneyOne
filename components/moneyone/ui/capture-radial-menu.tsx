@@ -12,7 +12,7 @@ const captureOptions = [
   {
     id: "voice",
     label: "Voice",
-    emoji: "🎙️",
+    icon: "/images/icons/nav-voice.png",
     href: "/capture/voice",
     left: "14%",
     top: "55%",
@@ -22,7 +22,7 @@ const captureOptions = [
   {
     id: "upload",
     label: "Upload",
-    emoji: "📁",
+    icon: "/images/icons/nav-upload.png",
     href: "/capture/upload",
     left: "33%",
     top: "22%",
@@ -32,7 +32,7 @@ const captureOptions = [
   {
     id: "manual",
     label: "Manual",
-    emoji: "✍️",
+    icon: "/images/icons/nav-manual.png",
     href: "/capture/manual",
     left: "67%",
     top: "22%",
@@ -41,8 +41,8 @@ const captureOptions = [
   },
   {
     id: "scan",
-    label: "Scan Receipt",
-    emoji: "📷",
+    label: "Scan",
+    icon: "/images/icons/nav-scan.png",
     href: "/capture/scan",
     left: "86%",
     top: "55%",
@@ -70,7 +70,7 @@ export function CaptureRadialMenu({
           type="button"
           aria-label="Close capture menu"
           onClick={() => onOpenChange(false)}
-          className="fixed inset-0 z-40 bg-[#34302E]/25 backdrop-blur-[5px]"
+          className="fixed inset-0 z-40 bg-[#34302E]/45 backdrop-blur-[6px]"
         />
       )}
 
@@ -115,8 +115,12 @@ export function CaptureRadialMenu({
               <span className="pointer-events-none absolute right-5 top-4 h-2 w-2 rounded-full bg-white/90 shadow-[0_0_10px_white]" />
 
               {/* Icon */}
-              <span className="mo-capture-float relative z-10 text-3xl drop-shadow-sm">
-                {option.emoji}
+              <span className="mo-capture-float relative z-10 flex h-9 w-9 items-center justify-center">
+                <img
+                  src={option.icon}
+                  alt=""
+                  className="h-full w-full object-contain drop-shadow-sm"
+                />
               </span>
 
               {/* Label */}

@@ -99,6 +99,16 @@ Rules:
 - Classify actual consumption as expense.
 - Keep the description short and meaningful.
 - If information is uncertain, do not invent details.
+- Use ONLY these categories, exactly as written:
+  expense: Food & Dining, Transport, Shopping, Entertainment,
+    Education, Bills & Utilities, Health, Others
+  income: Salary, Part-time Income, Allowance, Scholarship,
+    Business, Others
+  transfer: Bank Transfer, E-Wallet Top-up, Between Own Accounts,
+    Others
+  refund: Shopping Refund, Food Refund, Service Refund, Others
+- Pick from the list matching the transaction type.
+- If nothing fits, use Others. Never invent new category names.
 - Return only the requested structured data.
           `;
 

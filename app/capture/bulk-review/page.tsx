@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { CATEGORIES_BY_TYPE } from "@/lib/categories";
 import type { Transaction } from "@/components/moneyone/types/transaction";
 
 export default function BulkReviewPage() {
@@ -225,9 +226,14 @@ export default function BulkReviewPage() {
         </label>
         <select
           value={editForm.type}
-          onChange={(e) =>
-            handleEditChange("type", e.target.value as Transaction["type"])
-          }
+          onChange={(e) => {
+            const nextType = e.target.value as Transaction["type"];
+            handleEditChange("type", nextType);
+            handleEditChange(
+              "category",
+              CATEGORIES_BY_TYPE[nextType][0]
+            );
+          }}
           className="mt-1 w-full rounded-xl border border-[#F1EAE5] bg-white p-3 text-sm"
         >
           <option value="expense">Expense</option>
@@ -274,13 +280,21 @@ export default function BulkReviewPage() {
         <label className="text-xs font-bold text-[#938983]">
           Category
         </label>
-        <input
+        <select
           value={editForm.category}
           onChange={(e) =>
             handleEditChange("category", e.target.value)
           }
-          className="mt-1 w-full rounded-xl border border-[#F1EAE5] p-3 text-sm"
-        />
+          className="mt-1 w-full rounded-xl border border-[#F1EAE5] bg-white p-3 text-sm"
+        >
+          {(CATEGORIES_BY_TYPE[editForm.type] ?? CATEGORIES_BY_TYPE.expense).map(
+            (option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            )
+          )}
+        </select>
       </div>
 
       {/* Description */}

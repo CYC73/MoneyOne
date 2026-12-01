@@ -1,5 +1,6 @@
 
 import { createClient } from "@/lib/supabase/server";
+import { normalizeCategory } from "@/lib/categories";
 import { NextResponse } from "next/server";
 
 
@@ -105,7 +106,7 @@ export async function POST(request: Request) {
       amount: transaction.amount,
       merchant: transaction.merchant.trim(),
       description: transaction.description.trim(),
-      category: transaction.category.trim(),
+      category: normalizeCategory(transaction.category),
       date: transaction.date,
       confidence: transaction.confidence,
     }));

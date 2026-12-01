@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { normalizeCategory } from "@/lib/categories";
 
 type Transaction = {
   type: string;
@@ -31,32 +32,7 @@ const defaultStyle = {
   icon: "📦",
 };
 
-// Normalize similar category names
-function normalizeCategory(category: string | null): string {
-  const value = category?.trim().toLowerCase() || "others";
-
-  const categoryAliases: Record<string, string> = {
-    food: "Food & Dining",
-    "food & drink": "Food & Dining",
-    "food and drink": "Food & Dining",
-    "food & dining": "Food & Dining",
-    "food dining": "Food & Dining",
-    dining: "Food & Dining",
-    restaurant: "Food & Dining",
-    restaurants: "Food & Dining",
-
-    transportation: "Transport",
-    travel: "Transport",
-
-    medical: "Health",
-    healthcare: "Health",
-
-    utility: "Bills",
-    utilities: "Bills",
-  };
-
-  return categoryAliases[value] ?? (category?.trim() || "Others");
-}
+// normalizeCategory comes from the shared lib (single source of truth).
 
 const formatRM = (amount: number) =>
   `RM ${amount.toLocaleString("en-MY", {

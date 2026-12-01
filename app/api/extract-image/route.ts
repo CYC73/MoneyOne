@@ -325,6 +325,19 @@ TRANSACTION CLASSIFICATION:
 - Refunds must be classified as refund, NOT ordinary income.
 - For payment screenshots, distinguish money sent from money received.
 
+CATEGORY RULES:
+
+- Use ONLY these categories, exactly as written:
+  expense: Food & Dining, Transport, Shopping, Entertainment,
+    Education, Bills & Utilities, Health, Others
+  income: Salary, Part-time Income, Allowance, Scholarship,
+    Business, Others
+  transfer: Bank Transfer, E-Wallet Top-up, Between Own Accounts,
+    Others
+  refund: Shopping Refund, Food Refund, Service Refund, Others
+- Pick from the list matching the transaction type.
+- If nothing fits, use Others. Never invent new category names.
+
 OUTPUT RULES:
 
 - Every amount must be a positive number.

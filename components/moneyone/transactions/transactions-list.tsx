@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { CATEGORIES_BY_TYPE, normalizeCategory } from "@/lib/categories";
 import type { Transaction } from "@/components/moneyone/types/transaction";
 
 type TransactionItem = Transaction & {
@@ -156,7 +157,7 @@ export function TransactionsList({
 
     const matchesCategory =
         selectedCategory === "all" ||
-        transaction.category === selectedCategory;
+        normalizeCategory(transaction.category) === selectedCategory;
 
     const matchesMonth =
         selectedMonth === "all" ||
@@ -190,8 +191,9 @@ const sortedTransactions = [...filteredTransactions].sort((a, b) => {
   return 0;
 });
 
+// Normalize categories so legacy dirty names merge into canonical ones.
 const categories = Array.from(
-  new Set(transactionList.map((item) => item.category))
+  new Set(transactionList.map((item) => normalizeCategory(item.category)))
 ).sort();
 
 const months = Array.from(
@@ -517,7 +519,13 @@ const months = Array.from(
                     <button
                       type="button"
                       key={type}
-                      onClick={() => updateField("type", type)}
+                      onClick={() => {
+                        updateField("type", type);
+                        updateField(
+                          "category",
+                          CATEGORIES_BY_TYPE[type][0]
+                        );
+                      }}
                       className={`rounded-xl border px-3 py-3 text-sm font-bold capitalize transition ${
                         formData.type === type
                           ? "border-[#F29979] bg-[#FDF0EA] text-[#A95F46] shadow-sm"
@@ -570,14 +578,21 @@ const months = Array.from(
                 <label className="mb-2 block text-xs font-extrabold tracking-wide text-[#938983]">
                   CATEGORY
                 </label>
-                <input
-                  type="text"
+                <select
                   value={formData.category}
                   onChange={(event) =>
                     updateField("category", event.target.value)
                   }
                   className="w-full rounded-2xl border border-[#F1EAE5] bg-white px-4 py-3 text-sm font-semibold text-[#34302E] outline-none focus:border-[#F29979] focus:ring-4 focus:ring-[#F29979]/10"
-                />
+                >
+                  {(CATEGORIES_BY_TYPE[formData.type] ??
+                    CATEGORIES_BY_TYPE.expense
+                  ).map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div>

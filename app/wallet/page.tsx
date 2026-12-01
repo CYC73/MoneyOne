@@ -148,9 +148,9 @@ export default async function WalletPage({
               <div className="pointer-events-none absolute -bottom-20 left-1/4 h-64 w-64 rounded-full bg-[#E9A58D]/30 blur-3xl" />
 
               {/* Wallet Header */}
-              <div className="relative z-10 flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-[#956E60]">
+              <div className="relative z-10 flex items-start justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <p className="whitespace-nowrap text-[clamp(11px,3.2vw,14px)] font-bold text-[#956E60]">
                     YOUR MONEY WALLET
                   </p>
 

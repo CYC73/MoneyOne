@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { CATEGORIES_BY_TYPE } from "@/lib/categories";
 
 type TransactionType = "expense" | "income" | "transfer" | "refund";
 
@@ -30,42 +31,11 @@ export default function ManualPage() {
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
 
-  const categories = {
-    expense: [
-      "Food & Dining",
-      "Transport",
-      "Shopping",
-      "Entertainment",
-      "Education",
-      "Bills & Utilities",
-      "Health",
-      "Others",
-    ],
-    income: [
-      "Salary",
-      "Part-time Income",
-      "Allowance",
-      "Scholarship",
-      "Business",
-      "Others",
-    ],
-    transfer: [
-      "Bank Transfer",
-      "E-Wallet Top-up",
-      "Between Own Accounts",
-      "Others",
-    ],
-    refund: [
-      "Shopping Refund",
-      "Food Refund",
-      "Service Refund",
-      "Others",
-    ],
-  };
+
 
   const handleTypeChange = (newType: TransactionType) => {
     setType(newType);
-    setCategory(categories[newType][0]);
+    setCategory(CATEGORIES_BY_TYPE[newType][0]);
   };
 
  const handleSubmit = async (
@@ -230,7 +200,7 @@ export default function ManualPage() {
                 onChange={(event) => setCategory(event.target.value)}
                 className="w-full rounded-2xl border border-[#F1EAE5] bg-[#FFFDFC] px-4 py-3 text-sm outline-none focus:border-[#F29979]"
               >
-                {categories[type].map((item) => (
+                {CATEGORIES_BY_TYPE[type].map((item) => (
                   <option key={item} value={item}>
                     {item}
                   </option>
