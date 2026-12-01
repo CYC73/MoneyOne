@@ -343,6 +343,19 @@ export default function UploadPage() {
         }
       }
 
+      // If every uploaded image was a duplicate, clear the file list so
+      // the user can immediately upload different records and retry.
+      if (allTransactions.length === 0 && duplicateFiles.length > 0) {
+        setFiles((current) => {
+          for (const item of current) {
+            if (item.preview) {
+              URL.revokeObjectURL(item.preview);
+            }
+          }
+          return [];
+        });
+      }
+
       setExtractionCompleted(true);
 
     } catch (error) {
@@ -512,7 +525,8 @@ export default function UploadPage() {
                 <p className="mt-1 text-sm leading-5 text-amber-700">
                   {duplicateFiles.length} image(s) have already been
                   processed before. These images were skipped to
-                  prevent duplicate records.
+                  prevent duplicate records. Upload different
+                  receipts or screenshots to continue.
                 </p>
 
                 <div className="mt-3 space-y-2">
@@ -613,7 +627,9 @@ export default function UploadPage() {
           disabled={
           files.length === 0 ||
           isExtracting ||
-          (extractionCompleted && extractedTransactions.length === 0)
+          (extractionCompleted &&
+            extractedTransactions.length === 0 &&
+            files.length > 0)
         }
           className="mt-8 w-full rounded-2xl bg-[#F29979] px-5 py-4 font-extrabold text-white shadow-lg shadow-[#F29979]/20 transition hover:bg-[#E88768] disabled:cursor-not-allowed disabled:opacity-40"
         >
@@ -621,8 +637,8 @@ export default function UploadPage() {
           ? "✨ AI is extracting transactions..."
           : extractedTransactions.length > 0
             ? "Continue to Review →"
-            : extractionCompleted && duplicateFiles.length > 0
-              ? "No New Transactions Found"
+            : extractionCompleted && duplicateFiles.length > 0 && extractedTransactions.length === 0
+              ? "✨ Extract New Records"
               : "✨ Extract Transactions"}
         </button>
 
