@@ -1,5 +1,6 @@
 
 import { MoneyIsland } from "@/components/moneyone/dashboard/money-island";
+import { AccountAvatar } from "@/components/moneyone/dashboard/account-avatar";
 import { AppShell } from "@/components/moneyone/layout/app-shell";
 import { Suspense } from "react";
 
@@ -27,17 +28,15 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
-              <button
-                aria-label="Notifications"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F1EAE5] bg-white text-lg"
-              >
-                ♧
-              </button>
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF0C9] text-lg">
-                🐻
+              <div className="flex items-center gap-3">
+                <button
+                  aria-label="Notifications"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F1EAE5] bg-white text-lg"
+                >
+                  ♧
+                </button>
+                <AccountAvatar />
               </div>
-            </div>
           </header>
 
           {/* Main Content */}

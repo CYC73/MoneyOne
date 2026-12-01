@@ -2,7 +2,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
 
 type DesktopSidebarProps = {
   onCaptureClick: () => void;
@@ -23,6 +24,14 @@ export function DesktopSidebar({
   onToggleCollapse,
 }: DesktopSidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    router.push("/auth/login");
+    router.refresh();
+  };
 
   const renderNavigationItem = (
     item: (typeof navigationItems)[number]
@@ -124,6 +133,19 @@ export function DesktopSidebar({
 
         {navigationItems.slice(2).map(renderNavigationItem)}
       </nav>
+
+      {/* Logout */}
+      <button
+        type="button"
+        onClick={handleLogout}
+        title={isCollapsed ? "Log out" : undefined}
+        className={`mb-4 flex w-full items-center rounded-2xl py-3 text-sm font-semibold text-[#8D8580] transition-colors hover:bg-[#FAF7F4] hover:text-[#D97857] ${
+          isCollapsed ? "justify-center px-0" : "gap-3 px-4 text-left"
+        }`}
+      >
+        <span className="text-lg">⏻</span>
+        {!isCollapsed && <span>Log out</span>}
+      </button>
 
       {/* Encouragement Card */}
       <div
