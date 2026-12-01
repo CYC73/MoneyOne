@@ -19,7 +19,9 @@ const navigationItems = [
   {
     label: "Wallet",
     href: "/wallet",
-    icon: "👛",
+    // Text glyph instead of the colour 👛 emoji so all nav icons share
+    // the same minimal grey style on mobile.
+    icon: "▣",
   },
   {
     label: "Transactions",

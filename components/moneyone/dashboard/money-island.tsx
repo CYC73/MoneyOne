@@ -91,6 +91,7 @@ export function MoneyIsland() {
           className={`mo-island-hotspot ${
             hovered === place.id ? "is-hovered" : ""
           }`}
+          data-place={place.id}
           style={{
             left: place.left,
             top: place.top,
