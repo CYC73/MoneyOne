@@ -343,11 +343,15 @@ export default function UploadPage() {
 
         setExtractedTransactions([...allTransactions]);
 
-        // Save progress after each successful extraction
-        sessionStorage.setItem(
-          "moneyone_bulk_transactions",
-          JSON.stringify(allTransactions)
-        );
+        // Save progress after each successful extraction.
+        // Never overwrite existing pending records with an empty
+        // result (e.g. when a re-extract hits duplicates).
+        if (allTransactions.length > 0) {
+          sessionStorage.setItem(
+            "moneyone_bulk_transactions",
+            JSON.stringify(allTransactions)
+          );
+        }
 
         // Wait before sending the next image
         if (i < filesToExtract.length - 1) {
