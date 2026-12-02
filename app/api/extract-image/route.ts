@@ -350,6 +350,12 @@ TRANSACTION CLASSIFICATION:
     context is mentioned.
   · Only when the receiving name matches one of the user's OWN
     account names listed above is it transfer.
+
+  · DESCRIPTION FIELD: if the merchant name already says everything
+    (e.g. receipt only shows the shop name), return an EMPTY string
+    for description. Only fill description when there is EXTRA
+    information beyond the merchant name (item bought, meal type,
+    notes). Never repeat the merchant name in description.
 - INCOMING transfers from other people ("Transfer from [person]",
   money received by the user):
   · If it repays money the USER previously paid on the person's

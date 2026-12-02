@@ -50,7 +50,7 @@ export default function ManualPage() {
     type,
     amount: Number(amount),
     merchant: merchant.trim() || description.trim(),
-    description: description.trim() || merchant.trim(),
+    description: description.trim(),
     category,
     date,
   };

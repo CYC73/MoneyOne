@@ -35,11 +35,10 @@ export function dedupeDescription(
     .replace(/^[\s,.\-–—]+|[\s,.\-–—]+$/g, "")
     .trim();
 
-  // If nothing meaningful is left, fall back to the merchant name.
-  if (!cleaned) return name;
-
-  // Capitalize first letter for consistency.
-  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+  // If nothing meaningful is left, return empty — description is
+  // optional and an empty one is more honest than repeating the
+  // merchant name.
+  return cleaned;
 }
 
 type DuplicateCheckRecord = {

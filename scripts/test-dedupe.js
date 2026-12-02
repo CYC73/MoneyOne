@@ -16,7 +16,7 @@ function dedupeDescription(merchant, description) {
     .replace(/\s{2,}/g, " ")
     .replace(/^[\s,.\-–—]+|[\s,.\-–—]+$/g, "")
     .trim();
-  if (!cleaned) return name;
+  // empty result stays empty (description optional)
   return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
 }
 
@@ -25,7 +25,7 @@ const cases = [
   ["Mr Dark Restaurant", "Dinner at Mr Dark Restaurant", "Dinner"],
   ["Shopee", "Refund from Shopee", "Refund"],
   ["7-Eleven", "Snack run", "Snack run"],
-  ["Israh Cafe", "Israh Cafe", "Israh Cafe"],
+  ["Israh Cafe", "Israh Cafe", ""],
   ["TNG", "", ""],
   ["Mr DIY", "bought stuff at mr diy yesterday", "Bought stuff yesterday"],
 ];
