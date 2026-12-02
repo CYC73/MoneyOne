@@ -135,7 +135,7 @@ export default async function WalletPage({
               Wallet
             </h1>
             {/* Mascot right beside the title on mobile (corner version on desktop) */}
-            <span className="ml-6"><MascotBuddy variant="inline" /></span>
+            <span className="ml-1"><MascotBuddy variant="inline" /></span>
           </div>
 
           {/* Wallet + Financial Overview */}
