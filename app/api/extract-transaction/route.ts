@@ -120,16 +120,14 @@ Rules:
   person is NOT "between own accounts".
 - A refund is not ordinary income.
 - PAYMENTS TO OTHER PEOPLE (friends, classmates, vendors):
-  · Money sent to another person FOR goods, services, shared meals,
-    venue fees, tickets, or shared activity costs = EXPENSE
-    (the friend just handled the payment on your behalf).
-  · Clues for expense: food, venue, tickets, rent, activity names,
-    or a purchase context — classify as EXPENSE EVEN IF the word
-    "transfer" appears.
-  · Money sent as a LOAN or returning borrowed money, with no
-    purchase context = transfer.
-  · If uncertain between expense and transfer for a person-to-person
-    payment, choose expense and keep confidence at or below 0.5.
+  · Money sent to another person — for goods, services, shared meals,
+    venue fees, tickets, loans, repayments, or ANY other reason —
+    = EXPENSE. The user's own account names are the ONLY thing that
+    counts as transfer. Transfers to any other person are expenses
+    EVEN IF the word "transfer" appears and EVEN IF no purchase
+    context is mentioned.
+  · Only when the receiving name matches one of the user's OWN
+    account names listed above is it transfer.
 - INCOMING transfers from other people ("Transfer from [person]",
   money received):
   · If it repays money the USER previously paid on the person's

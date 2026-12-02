@@ -81,10 +81,18 @@ export async function POST(request: Request) {
         typeof category !== "string" ||
         typeof date !== "string" ||
         !merchant.trim() ||
-        !description.trim() ||
         !category.trim() ||
         !/^\d{4}-\d{2}-\d{2}$/.test(date)
       ) {
+        // TEMP DEBUG: show exactly which field failed
+        console.error("FIELD VALIDATION FAILED:", JSON.stringify({
+          type, amount, merchant, description, category, date,
+          merchantType: typeof merchant,
+          descType: typeof description,
+          catType: typeof category,
+          dateType: typeof date,
+          dateTest: /^\d{4}-\d{2}-\d{2}$/.test(date ?? "")
+        }));
         return NextResponse.json(
           { error: "Please check the transaction details." },
           { status: 400 }
@@ -236,7 +244,6 @@ export async function PATCH(request: Request) {
       typeof category !== "string" ||
       typeof date !== "string" ||
       !merchant.trim() ||
-      !description.trim() ||
       !category.trim() ||
       !/^\d{4}-\d{2}-\d{2}$/.test(date)
     ) {
