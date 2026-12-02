@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Transaction } from "@/components/moneyone/types/transaction";
 import { useRouter } from "next/navigation";
 
@@ -183,6 +183,14 @@ export default function UploadPage() {
   const [extractedTransactions, setExtractedTransactions] =
     useState<Transaction[]>([]);
 
+
+  // Clear duplicate warnings when leaving the upload page
+  useEffect(() => {
+    return () => {
+      setDuplicateFiles([]);
+      setExtractionCompleted(false);
+    };
+  }, []);
   const router = useRouter();
 
   // 1. Handle selected files
@@ -209,6 +217,10 @@ export default function UploadPage() {
     } else {
       setExtractionError("");
     }
+
+    // Fresh upload attempt: clear the previous duplicate warnings
+    setDuplicateFiles([]);
+    setExtractionCompleted(false);
 
     const newFiles = validFiles.map((file) => {
       const isPdf = file.type === "application/pdf";
@@ -358,6 +370,13 @@ export default function UploadPage() {
 
       setExtractionCompleted(true);
 
+      // Results are saved in sessionStorage; go straight to the
+      // editable review page instead of re-displaying them here.
+      if (allTransactions.length > 0) {
+        sessionStorage.setItem("moneyone_bulk_review_origin", "/capture/upload");
+        router.push("/capture/bulk-review");
+      }
+
     } catch (error) {
       console.error("File extraction error:", error);
 
@@ -386,12 +405,13 @@ export default function UploadPage() {
         </button>
 
         <div className="mb-8">
-          <p className="text-xs font-extrabold tracking-[0.2em] text-[#F29979]">
-            SMART CAPTURE
-          </p>
-
-          <h1 className="mt-2 text-3xl font-extrabold text-[#34302E]">
-            Upload Your Records 📁
+          <h1 className="flex items-center gap-3 pl-2 text-3xl font-extrabold text-[#34302E]">
+            Upload Records
+            <img
+              src="/images/icons/nav-upload.png"
+              alt=""
+              className="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12"
+            />
           </h1>
 
           <p className="mt-3 text-sm leading-6 text-[#938983]">
@@ -437,8 +457,12 @@ export default function UploadPage() {
             }}
           />
 
-          <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#FDF0EA] text-4xl shadow-sm">
-            📂
+          <div className="mb-5 flex h-24 w-24 items-center justify-center rounded-full bg-[#FDF0EA] shadow-sm">
+            <img
+              src="/images/icons/upload-folder.png"
+              alt=""
+              className="h-16 w-16 object-contain"
+            />
           </div>
 
           <h2 className="text-lg font-extrabold text-[#34302E]">
@@ -523,42 +547,22 @@ export default function UploadPage() {
                 </h3>
 
                 <p className="mt-1 text-sm leading-5 text-amber-700">
-                  {duplicateFiles.length} image(s) have already been
-                  processed before. These images were skipped to
-                  prevent duplicate records. Upload different
-                  receipts or screenshots to continue.
+                  Already processed before — skipped to prevent
+                  duplicate records.
                 </p>
 
                 <div className="mt-3 space-y-2">
                   {duplicateFiles.map((fileName, index) => (
                     <div
                       key={`${fileName}-${index}`}
-                      className="flex items-center justify-between gap-2 rounded-xl bg-white/80 px-3 py-2"
+                      className="rounded-xl bg-white/80 px-3 py-2"
                     >
-                      <span className="min-w-0 truncate text-xs font-bold text-[#62574F]">
+                      <span className="block truncate text-xs font-bold text-[#62574F]">
                         {fileName}
-                      </span>
-
-                      <span className="shrink-0 rounded-full bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-700">
-                        Already Recorded
                       </span>
                     </div>
                   ))}
                 </div>
-
-                {extractedTransactions.length > 0 && (
-                  <p className="mt-3 text-xs font-bold text-amber-800">
-                    The remaining new images were successfully extracted.
-                  </p>
-                )}
-
-                {extractionCompleted &&
-                  extractedTransactions.length === 0 && (
-                    <p className="mt-3 text-xs font-bold text-amber-800">
-                      No new transactions were extracted. You can
-                      upload different images to continue.
-                    </p>
-                  )}
               </div>
             </div>
           </div>
@@ -570,61 +574,11 @@ export default function UploadPage() {
           </div>
         )}
 
-        {/* Extracted Transactions */}
-        {extractedTransactions.length > 0 && (
-          <section className="mt-8">
-            <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-lg font-extrabold text-[#34302E]">
-                Extracted Transactions
-              </h3>
-
-              <span className="rounded-full bg-[#E9F2EB] px-3 py-1 text-xs font-bold text-[#527B5C]">
-                {extractedTransactions.length} Records
-              </span>
-            </div>
-
-            <div className="space-y-3">
-              {extractedTransactions.map((transaction, index) => (
-                <div
-                  key={index}
-                  className="rounded-2xl border border-[#F1EAE5] bg-white p-4"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="truncate font-bold text-[#34302E]">
-                        {transaction.merchant || "Unknown Merchant"}
-                      </p>
-
-                      <p className="mt-1 text-xs text-[#938983]">
-                        {transaction.category} · {transaction.date}
-                      </p>
-                    </div>
-
-                    <p className="shrink-0 font-extrabold text-[#34302E]">
-                      RM {Number(transaction.amount).toFixed(2)}
-                    </p>
-                  </div>
-
-                  <p className="mt-2 text-xs capitalize text-[#938983]">
-                    {transaction.type}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
 
         {/* Extract / Continue Button */}
         <button
           type="button"
-          onClick={() => {
-            if (extractedTransactions.length > 0) {
-              sessionStorage.setItem("moneyone_bulk_review_origin", "/capture/upload");
-              router.push("/capture/bulk-review");
-            } else {
-              handleExtract();
-            }
-          }}
+          onClick={() => handleExtract()}
           disabled={
           files.length === 0 ||
           isExtracting ||
@@ -635,17 +589,12 @@ export default function UploadPage() {
           className="mt-8 w-full rounded-2xl bg-[#F29979] px-5 py-4 font-extrabold text-white shadow-lg shadow-[#F29979]/20 transition hover:bg-[#E88768] disabled:cursor-not-allowed disabled:opacity-40"
         >
           {isExtracting
-          ? "✨ AI is extracting transactions..."
-          : extractedTransactions.length > 0
-            ? "Continue to Review →"
-            : extractionCompleted && duplicateFiles.length > 0 && extractedTransactions.length === 0
-              ? "✨ Extract New Records"
-              : "✨ Extract Transactions"}
+          ? "AI is extracting transactions..."
+          : extractionCompleted && duplicateFiles.length > 0
+            ? "Extract Different Records"
+            : "Extract Transactions"}
         </button>
 
-        <p className="mt-3 text-center text-xs text-[#A49A94]">
-          Your records will only be processed after you continue.
-        </p>
 
       </div>
     </main>
