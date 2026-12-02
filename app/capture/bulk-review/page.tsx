@@ -20,6 +20,11 @@ export default function BulkReviewPage() {
   const [editForm, setEditForm] = useState<Transaction | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
+  // Semantic duplicate warnings fetched BEFORE the user confirms,
+  // so they can decide what to keep or delete first.
+  const [preConfirmWarnings, setPreConfirmWarnings] = useState<string[]>(
+    []
+  );
 
   useEffect(() => {
     const savedData = sessionStorage.getItem(
@@ -40,6 +45,33 @@ export default function BulkReviewPage() {
 
     setIsLoading(false);
   }, []);
+
+  // Pre-confirm duplicate check: re-runs whenever the record list
+  // changes (initial load, edits, deletions).
+  useEffect(() => {
+    if (isLoading || transactions.length === 0) {
+      setPreConfirmWarnings([]);
+      return;
+    }
+    let cancelled = false;
+    fetch("/api/check-duplicates", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ records: transactions }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (!cancelled && Array.isArray(data.warnings)) {
+          setPreConfirmWarnings(data.warnings);
+        }
+      })
+      .catch((error) =>
+        console.error("Duplicate check failed:", error)
+      );
+    return () => {
+      cancelled = true;
+    };
+  }, [isLoading, transactions]);
 
   // Open the edit form for one transaction
     const handleEdit = (index: number) => {
@@ -422,6 +454,24 @@ export default function BulkReviewPage() {
 
         ))}
             {/* Save All Transactions */}
+            {preConfirmWarnings.length > 0 && (
+              <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                <p className="text-sm font-extrabold text-amber-800">
+                  {preConfirmWarnings.length} record(s) look like
+                  duplicates of ones you already have
+                </p>
+                <ul className="mt-2 space-y-1 text-xs leading-relaxed text-amber-700">
+                  {preConfirmWarnings.map((warning, index) => (
+                    <li key={index}>• {warning}</li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-[11px] text-amber-600">
+                  You can still confirm them if they are genuinely
+                  different — or delete the ones above first.
+                </p>
+              </div>
+            )}
+
             {saveError && (
               <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-500">
                 {saveError}
