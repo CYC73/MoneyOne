@@ -12,11 +12,11 @@ const EXPRESSIONS = [
 ];
 
 const BUDDY_LINES = [
-  "Hi! Keep tracking your money.",
+  "Keep tracking!",
   "Small steps matter!",
-  "I am watching your money.",
-  "You are doing great!",
-  "Remember to log today!",
+  "You got this!",
+  "Log today!",
+  "Doing great!"
 ];
 
 // The MoneyOne money-bag mascot.
@@ -78,7 +78,7 @@ export function MascotBuddy({
       style={{ transform: `translateX(${offsetX}px)` }}
     >
       {line && (
-        <div className="pointer-events-auto max-w-[200px] rounded-2xl rounded-br-sm border border-[#F1EAE5] bg-white px-3 py-2 text-center text-xs font-bold text-[#62574F] shadow-[0_6px_20px_rgba(70,50,40,0.12)]">
+        <div className="pointer-events-auto max-w-[150px] rounded-2xl rounded-br-sm border border-[#F1EAE5] bg-white px-3 py-2 text-center text-xs font-bold text-[#62574F] shadow-[0_6px_20px_rgba(70,50,40,0.12)]">
           {line}
         </div>
       )}

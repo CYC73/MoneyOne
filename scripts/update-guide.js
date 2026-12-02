@@ -1,0 +1,80 @@
+// adds session log section to the guide
+const fs = require("fs");
+let s = fs.readFileSync("MoneyOne_Project_Guide.md", "utf8");
+const anchor = "# 12. How to Start a New AI Coding Session";
+if (!s.includes(anchor)) {
+  console.error("anchor not found");
+  process.exit(1);
+}
+const NL = "\r\n";
+const content = [
+  "# 11.5 Session Log — Key Decisions & Fixes",
+  "",
+  "**2 December 2026 (build week day 2):**",
+  "",
+  "1. **Bank statement extraction**: CATEGORY RULES added to both",
+  "   extraction prompts (row-by-row, debit/credit direction, balance",
+  "   column is not a transaction, posting date not statement date).",
+  "   Upload page copy updated to invite statement PDFs.",
+  "2. **Dual AI provider**: ILMU API first (OpenAI-compatible,",
+  "   https://api.ilmu.ai/v1, vision model ilmu-vision-v1.3, text model",
+  "   ilmu-mini-v3.3) with automatic Groq fallback on any failure.",
+  "   Shared helper: lib/ai-extraction.ts. Env keys: ILMU_API_KEY,",
+  "   GROQ_API_KEY. Console logs Provider: ILMU/Groq per request.",
+  "3. **Deployment**: live on Vercel (moneyone.vercel.app). Login fixed",
+  "   for production (Supabase Site URL trailing slash matters).",
+  "4. **Login flow**: middleware sets ?next= on redirect; login form",
+  "   honors it and uses window.location.href (full page nav) to avoid",
+  "   stale router cache. Same for logout.",
+  "5. **Duplicate handling (three layers)**:",
+  "   a. Image SHA-256 (extract-image) — status semantics CHANGED: hash",
+  "      registers as pending at extraction; only becomes processed when",
+  "      the user CONFIRMS (via /api/mark-processed called from",
+  "      bulk-review and review pages after save). Only processed blocks",
+  "      re-upload. pending allows free re-extraction (fix: refresh row",
+  "      without .eq(status,failed) filter which matched 0 rows for",
+  "      pending and misreported duplicates).",
+  "   b. Semantic pre-confirm check: /api/check-duplicates (read-only)",
+  "      called by bulk-review on every list change; amber warning block",
+  "      above Confirm All.",
+  "   c. Post-save banner: duplicateWarnings stashed in sessionStorage,",
+  "      shown once on Transactions page (duplicate-warnings-banner.tsx).",
+  "6. **Category system**: lib/categories.ts single source of truth;",
+  "   dropdowns in manual/bulk-review/transactions edit tied to type;",
+  "   normalizeCategory on API save; Insights reuses shared normalize.",
+  "7. **Person-to-person transfer classification**: prompts now use a",
+  "   SINGLE-PATH rule — transfers to anyone NOT in the user's",
+  "   registered account list are expense (loans, repayments, no-",
+  "   context included); only registered own-account names produce",
+  "   transfer. Incoming Transfer from [person]: repayment/shared-cost",
+  "   = transfer, new money = income, unclear = income with low",
+  "   confidence. Earlier two-branch version (loan=transfer vs",
+  "   uncertain=expense) conflicted and was removed.",
+  "8. **Description handling**: optional everywhere (POST+PATCH relaxed;",
+  "   empty accepted). dedupeDescription (lib/text.ts) removes merchant",
+  "   repetition and returns EMPTY when nothing unique remains (no",
+  "   backfill). Prompts instruct AI to return empty description when",
+  "   merchant is sufficient. Manual page: separate Merchant and",
+  "   Description inputs (no mirror, no Notes field — it never saved).",
+  "9. **Copy cleanup across ALL pages**: SMART CAPTURE eyebrows,",
+  "   subtitles, explanation sentences, algorithm explanations, footer",
+  "   tags removed. Headers are single h2 with coral accent bar.",
+  "   Insights: duplicated Financial Overview section REMOVED (Wallet",
+  "   owns those numbers), MonthSelector moved to title row, section",
+  "   headers slimmed, Spending Universe renamed Money Leaks.",
+  "10. **Sticker system complete (18 icons)**: moneybag logo/mascot",
+  "    (sways in Money Leaks header), buddy expressions (excited/shy/",
+  "    sleep cycle on click), income/expenses/cashflow cards, nav-voice/",
+  "    upload/manual/scan (radial menu), transactions ledger, search,",
+  "    insights crystal ball, cat-pie, calendar, planet (orbit center),",
+  "    upload-folder (dropzone), scan-focus (camera placeholder),",
+  "    review. Zero emoji remnants in UI. AccountManager collapsed by",
+  "    default; wallet mascot beside title (ml-1).",
+  "11. **Known data quirk**: pre-fix records may have type=transfer for",
+  "    person payments or duplicated descriptions — manual Edit or a",
+  "    one-off SQL is needed to clean them; new extractions are clean.",
+  ""
+].join(NL);
+s = s.replace(anchor, content + NL + anchor);
+fs.writeFileSync("MoneyOne_Project_Guide.md", s);
+console.log("session log added");
