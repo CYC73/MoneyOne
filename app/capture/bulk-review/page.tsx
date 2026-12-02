@@ -151,6 +151,14 @@ export default function BulkReviewPage() {
         );
         }
 
+        // Stash duplicate warnings so the transactions page can show them
+        if (data.duplicateWarnings) {
+          sessionStorage.setItem(
+            "moneyone_duplicate_warnings",
+            JSON.stringify(data.duplicateWarnings)
+          );
+        }
+
         // Clear temporary data after successful saving
         sessionStorage.removeItem("moneyone_bulk_transactions");
 
