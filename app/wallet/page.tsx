@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { MonthSelector } from "@/components/moneyone/month-selector";
 import { AppShell } from "@/components/moneyone/layout/app-shell";
 import { MascotBuddy } from "@/components/moneyone/dashboard/mascot-buddy";
+import { AccountManager } from "@/components/moneyone/wallet/account-manager";
 
 export const instant = false;
 
@@ -310,6 +311,11 @@ export default async function WalletPage({
               </div>
             </div>
           </section>
+
+          {/* My Accounts manager */}
+          <div className="mx-6 mt-8 lg:mr-48 lg:max-w-[50%]">
+            <AccountManager />
+          </div>
 
         </div>
       </main>

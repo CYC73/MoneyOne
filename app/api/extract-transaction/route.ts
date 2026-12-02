@@ -1,6 +1,7 @@
 
 import { NextResponse } from "next/server";
 import { runExtraction } from "@/lib/ai-extraction";
+import { createClient } from "@/lib/supabase/server";
 
 const extractionSchema = {
   type: "object",
@@ -76,6 +77,23 @@ export async function POST(request: Request) {
       day: "2-digit",
     }).format(new Date());
 
+    // 3.5 Load the user's registered own-account names for the prompt
+    const supabase = await createClient();
+    let ownAccountsHint = "The user has not registered any own account names. Treat mentions of TNG, wallet or top-up as transfer (most common case).";
+    try {
+      const { data: accounts } = await supabase
+        .from("user_accounts")
+        .select("account_name");
+      if (accounts && accounts.length > 0) {
+        ownAccountsHint =
+          "The user's OWN account names are: " +
+          accounts.map((a: { account_name: string }) => a.account_name).join(", ") +
+          ".";
+      }
+    } catch {
+      // table may not exist yet — fall back to the default hint
+    }
+
     // 4. Ask AI to extract transaction details (ILMU first, Groq fallback)
     const systemPrompt = `
 You are MoneyOne, an intelligent personal finance assistant.
@@ -83,6 +101,8 @@ You are MoneyOne, an intelligent personal finance assistant.
 Your task is to extract ONE transaction from the user's transcript.
 
 The current date in Malaysia is ${today}.
+
+${ownAccountsHint}
 
 Rules:
 - Understand English, Chinese, Malay, and mixed languages.
@@ -94,8 +114,30 @@ Rules:
 - Convert relative dates such as yesterday into YYYY-MM-DD.
 - Use only these transaction types:
   income, expense, transfer, refund.
-- A TNG top-up or transfer between the user's own accounts is a transfer, NOT an expense.
+- A TNG top-up (money into your OWN e-wallet) or a move between your
+  OWN bank/wallet accounts is a transfer, NOT an expense.
+  Own accounts = accounts in YOUR name only. A transfer to any other
+  person is NOT "between own accounts".
 - A refund is not ordinary income.
+- PAYMENTS TO OTHER PEOPLE (friends, classmates, vendors):
+  · Money sent to another person FOR goods, services, shared meals,
+    venue fees, tickets, or shared activity costs = EXPENSE
+    (the friend just handled the payment on your behalf).
+  · Clues for expense: food, venue, tickets, rent, activity names,
+    or a purchase context — classify as EXPENSE EVEN IF the word
+    "transfer" appears.
+  · Money sent as a LOAN or returning borrowed money, with no
+    purchase context = transfer.
+  · If uncertain between expense and transfer for a person-to-person
+    payment, choose expense and keep confidence at or below 0.5.
+- INCOMING transfers from other people ("Transfer from [person]",
+  money received):
+  · If it repays money the USER previously paid on the person's
+    behalf (shared meal, venue fee) or returns a loan the user gave
+    = transfer (money moving back, not new income).
+  · If it is genuinely new money to the user (gift, prize, family
+    allowance, payment for work done) = income.
+  · If unclear: income, with confidence at or below 0.5.
 - Classify actual consumption as expense.
 - Keep the description short and meaningful.
 - If information is uncertain, do not invent details.

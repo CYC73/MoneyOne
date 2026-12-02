@@ -184,8 +184,11 @@ export default function UploadPage() {
     useState<Transaction[]>([]);
 
 
-  // Clear duplicate warnings when leaving the upload page
+  // Clear duplicate warnings on mount AND unmount: the client router
+  // cache can restore this page with stale state after Back.
   useEffect(() => {
+    setDuplicateFiles([]);
+    setExtractionCompleted(false);
     return () => {
       setDuplicateFiles([]);
       setExtractionCompleted(false);
@@ -261,6 +264,7 @@ export default function UploadPage() {
 
     try {
       const allTransactions: Transaction[] = [];
+      const pendingHashes: string[] = [];
 
       // Step 1: Prepare all files for AI extraction
       const filesToExtract: {
@@ -343,6 +347,11 @@ export default function UploadPage() {
 
         setExtractedTransactions([...allTransactions]);
 
+        // Collect pending hashes for mark-processed at confirm time
+        if (Array.isArray(data.pendingHashes)) {
+          pendingHashes.push(...data.pendingHashes);
+        }
+
         // Save progress after each successful extraction.
         // Never overwrite existing pending records with an empty
         // result (e.g. when a re-extract hits duplicates).
@@ -377,6 +386,7 @@ export default function UploadPage() {
       // Results are saved in sessionStorage; go straight to the
       // editable review page instead of re-displaying them here.
       if (allTransactions.length > 0) {
+        sessionStorage.setItem("moneyone_bulk_hashes", JSON.stringify(pendingHashes));
         sessionStorage.setItem("moneyone_bulk_review_origin", "/capture/upload");
         router.push("/capture/bulk-review");
       }

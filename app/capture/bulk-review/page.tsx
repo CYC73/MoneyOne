@@ -159,6 +159,20 @@ export default function BulkReviewPage() {
           );
         }
 
+        // Confirm-time: mark the source images as processed so they
+        // become duplicates only AFTER being confirmed into the ledger.
+        const hashes = sessionStorage.getItem("moneyone_bulk_hashes");
+        if (hashes) {
+          fetch("/api/mark-processed", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ hashes: JSON.parse(hashes) }),
+          }).catch((error) =>
+            console.error("Failed to mark processed:", error)
+          );
+          sessionStorage.removeItem("moneyone_bulk_hashes");
+        }
+
         // Clear temporary data after successful saving
         sessionStorage.removeItem("moneyone_bulk_transactions");
 

@@ -116,6 +116,20 @@ const handleSave = async () => {
       );
     }
 
+    // Confirm-time: mark any source images processed (voice flow has
+    // no image hashes, so this is a safe no-op there).
+    const hashes = sessionStorage.getItem("moneyone_bulk_hashes");
+    if (hashes) {
+      fetch("/api/mark-processed", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hashes: JSON.parse(hashes) }),
+      }).catch((error) =>
+        console.error("Failed to mark processed:", error)
+      );
+      sessionStorage.removeItem("moneyone_bulk_hashes");
+    }
+
     // Go to Transactions page
     router.push("/transactions");
     router.refresh();

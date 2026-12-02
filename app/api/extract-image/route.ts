@@ -151,16 +151,18 @@ export async function POST(request: Request) {
     for (const image of uploadedImages) {
       const existingStatus = existingByHash.get(image.imageHash);
 
-      // Already processed or currently being processed
-      if (existingStatus && existingStatus !== "failed") {
+      // Only CONFIRMED (processed) uploads block re-extraction.
+      // "pending" means extracted earlier but not yet confirmed into
+      // transactions — the user may Back out and re-extract freely.
+      if (existingStatus === "processed") {
         duplicateFiles.push(image.file.name);
         continue;
       }
 
-      // If a previous attempt failed, allow this image to retry
-      if (existingStatus === "failed") {
+      // pending (extracted but not confirmed) or failed: allow
+      // re-extraction and refresh the row.
+      if (existingStatus === "pending" || existingStatus === "failed") {
         const {
-          data: retriedRecords,
           error: retryError,
         } = await supabase
           .from("capture_uploads")
@@ -171,20 +173,14 @@ export async function POST(request: Request) {
           })
           .eq("user_id", userId)
           .eq("image_hash", image.imageHash)
-          .eq("status", "failed")
-          .select("image_hash");
+          .in("status", ["pending", "failed"]);
 
         if (retryError) {
           throw retryError;
         }
 
-        if (retriedRecords && retriedRecords.length > 0) {
-          reservedHashes.push(image.imageHash);
-          newImages.push(image);
-        } else {
-          // Another request may have reserved this image first
-          duplicateFiles.push(image.file.name);
-        }
+        reservedHashes.push(image.imageHash);
+        newImages.push(image);
 
         continue;
       }
@@ -247,6 +243,22 @@ export async function POST(request: Request) {
       day: "2-digit",
     }).format(new Date());
 
+    // 12.5 Load the user's registered own-account names for the prompt
+    let ownAccountsHint = "The user has not registered any own account names. Treat mentions of TNG, wallet or top-up as transfer (most common case).";
+    try {
+      const { data: accounts } = await supabase
+        .from("user_accounts")
+        .select("account_name");
+      if (accounts && accounts.length > 0) {
+        ownAccountsHint =
+          "The user's OWN account names are: " +
+          accounts.map((a: { account_name: string }) => a.account_name).join(", ") +
+          ".";
+      }
+    } catch {
+      // table may not exist yet — fall back to the default hint
+    }
+
     // 13. Ask AI to extract transactions (ILMU first, Groq fallback)
     const systemPrompt = `
 You are MoneyOne, an intelligent personal finance assistant.
@@ -255,6 +267,8 @@ Your task is to extract all clearly visible individual financial transactions
 from the uploaded images.
 
 Today's date in Malaysia is ${today}.
+
+${ownAccountsHint}
 
 GENERAL EXTRACTION RULES:
 
@@ -319,11 +333,33 @@ TRANSACTION CLASSIFICATION:
 - Use only: income, expense, transfer, refund.
 - Purchases of goods or services are expense.
 - Salary, allowance and money received from others are income.
-- TNG wallet top-ups and transfers between the user's own accounts
-  are transfer, NOT expense.
-- Transfers between the user's own accounts are transfer.
+- TNG wallet top-ups (money into your OWN e-wallet) and moves between
+  your OWN bank/wallet accounts are transfer, NOT expense.
+  Own accounts = accounts in YOUR name only. A transfer to any other
+  person is NOT "between own accounts".
 - Refunds must be classified as refund, NOT ordinary income.
 - For payment screenshots, distinguish money sent from money received.
+
+- PAYMENTS TO OTHER PEOPLE (friends, classmates, vendors) — decide
+  carefully between expense and transfer:
+  · Money sent to another person FOR goods, services, shared meals,
+    venue fees, tickets, or shared activity costs = EXPENSE
+    (the friend just handled the payment on your behalf).
+  · Clues for expense: the description mentions food, venue, tickets,
+    rent, activity names, or a purchase context — classify as EXPENSE
+    EVEN IF the word "transfer" appears.
+  · Money sent to another person as a LOAN, or returning borrowed
+    money, with no purchase context = transfer.
+  · If uncertain between expense and transfer for a person-to-person
+    payment, choose expense and keep confidence at or below 0.5.
+- INCOMING transfers from other people ("Transfer from [person]",
+  money received by the user):
+  · If it repays money the USER previously paid on the person's
+    behalf (shared meal, venue fee) or returns a loan the user gave
+    = transfer (money moving back, not new income).
+  · If it is genuinely new money to the user (gift, prize, family
+    allowance, payment for work done) = income.
+  · If unclear: income, with confidence at or below 0.5.
 
 CATEGORY RULES:
 
@@ -456,33 +492,17 @@ Return the extracted transactions in the requested JSON structure.
     );
   }
 
-  // 17. Mark images as successfully processed
-  const {
-    error: updateError,
-  } = await supabase
-    .from("capture_uploads")
-    .update({
-      status: "processed",
-      processed_at: new Date().toISOString(),
-    })
-    .eq("user_id", userId)
-    .in("image_hash", reservedHashes);
-
-  if (updateError) {
-    throw updateError;
-  }
-
-  // No need to mark these images as failed after this point
-  reservedHashes = [];
 
 
-    // 18. Return extracted transactions
+    // 18. Return extracted transactions + the pending hashes so the
+    // frontend can mark them processed AFTER user confirmation.
     return NextResponse.json({
       success: true,
       count: result.transactions.length,
       transactions: result.transactions,
       duplicateCount: duplicateFiles.length,
       duplicateFiles,
+      pendingHashes: reservedHashes.length > 0 ? reservedHashes : undefined,
     });
 
   } catch (error) {
