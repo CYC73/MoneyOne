@@ -208,9 +208,10 @@ export default function BulkReviewPage() {
         // Clear temporary data after successful saving
         sessionStorage.removeItem("moneyone_bulk_transactions");
 
-        // Go to Transactions page
+        // Refresh server data BEFORE navigating so the Transactions
+        // page renders with the latest records.
+        await router.refresh();
         router.push("/transactions");
-        router.refresh();
 
     } catch (error) {
         console.error("Bulk save error:", error);
