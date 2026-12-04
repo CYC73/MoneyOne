@@ -62,6 +62,23 @@ export function MoneyDrip({ transactions }: MoneyDripProps) {
   // 3. Small spending = 40% of personal median
   const smallSpendingLimit = spendingMedian * 0.4;
 
+  // TEMP DEBUG: visible diagnostics (remove before demo recording)
+  const debugCounts: Record<string, number> = {};
+  transactions.forEach((t) => {
+    const amt = Number(t.amount);
+    const m = t.merchant?.trim();
+    if (hasEnoughData && t.type === "expense" && amt > 0 && amt <= smallSpendingLimit && m) {
+      const k = m.toLowerCase();
+      debugCounts[k] = (debugCounts[k] ?? 0) + 1;
+    }
+  });
+  const debugInfo = {
+    expenseCount: validExpenses.length,
+    median: spendingMedian.toFixed(2),
+    smallLimit: smallSpendingLimit.toFixed(2),
+    qualifyingCounts: debugCounts,
+  };
+
   // 4. Group qualifying small purchases by merchant
   const merchantMap: Record<string, MerchantSpending> = {};
 
@@ -121,6 +138,11 @@ export function MoneyDrip({ transactions }: MoneyDripProps) {
           </h3>
         </div>
       </div>
+
+      {/* TEMP DEBUG */}
+      <pre className="mb-2 rounded-lg bg-black/5 p-2 text-[9px] text-[#805747]">
+        {JSON.stringify(debugInfo, null, 1)}
+      </pre>
 
       {/* Main Amount */}
       <div className="mt-4">
