@@ -188,6 +188,8 @@ export default function UploadPage() {
   // cache can restore this page with stale state after Back.
   useEffect(() => {
     setDuplicateFiles([]);
+    sessionStorage.removeItem("moneyone_bulk_transactions");
+    sessionStorage.removeItem("moneyone_bulk_hashes");
     setExtractionCompleted(false);
     return () => {
       setDuplicateFiles([]);

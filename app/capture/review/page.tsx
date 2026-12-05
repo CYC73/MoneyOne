@@ -132,7 +132,8 @@ const handleSave = async () => {
 
     // Go to Transactions page
     await router.refresh();
-    router.push("/transactions");
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    router.push("/transactions?t=" + Date.now());
 
   } catch (error) {
     console.error("Save transaction error:", error);

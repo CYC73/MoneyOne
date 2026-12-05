@@ -35,6 +35,12 @@ type SpeechWindow = Window & {
 export default function VoicePage() {
   const router = useRouter();
 
+  // Fresh recording session: clear any leftover transcript from a
+  // previous visit (the user Backed out or left mid-flow).
+  useEffect(() => {
+    sessionStorage.removeItem("moneyone_voice_transcript");
+  }, []);
+
   const recognitionRef = useRef<RecognitionLike | null>(null);
   const baseTranscriptRef = useRef("");
 

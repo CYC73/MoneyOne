@@ -7,6 +7,13 @@ import { useRouter } from "next/navigation";
 export default function ScanReceiptPage() {
   const router = useRouter();
 
+  // Fresh scan session: clear leftover capture data from a previous
+  // visit so stale records never resurface.
+  useEffect(() => {
+    sessionStorage.removeItem("moneyone_bulk_transactions");
+    sessionStorage.removeItem("moneyone_bulk_hashes");
+  }, []);
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
