@@ -36,9 +36,12 @@ export default function VoicePage() {
   const router = useRouter();
 
   // Fresh recording session: clear any leftover transcript from a
-  // previous visit (the user Backed out or left mid-flow).
+  // previous visit (the user Backed out or left mid-flow). Both the
+  // sessionStorage copy and the component state (router cache can
+  // revive the latter after Back).
   useEffect(() => {
     sessionStorage.removeItem("moneyone_voice_transcript");
+    setTranscript("");
   }, []);
 
   const recognitionRef = useRef<RecognitionLike | null>(null);

@@ -12,6 +12,18 @@ export default function ScanReceiptPage() {
   useEffect(() => {
     sessionStorage.removeItem("moneyone_bulk_transactions");
     sessionStorage.removeItem("moneyone_bulk_hashes");
+
+    // Fresh session: reset any restored photo state (client router
+    // cache can revive component state after Back).
+    setCapturedFile(null);
+    setIsUnclearImage(false);
+    setErrorMessage("");
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+      setPreviewUrl(null);
+    }
+    setIsCameraReady(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const videoRef = useRef<HTMLVideoElement>(null);
