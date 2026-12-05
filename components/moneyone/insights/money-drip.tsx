@@ -25,17 +25,16 @@ const formatRM = (amount: number) =>
     maximumFractionDigits: 2,
   })}`;
 
-// Calculate the median transaction amount
-const getMedian = (numbers: number[]) => {
+// Calculate the 30th percentile of transaction amounts — the bottom
+// tier of the user's spending counts as "small" regardless of what
+// the median is. This avoids the self-defeating case where frequent
+// small purchases define the median and then fail their own threshold.
+const getPercentile30 = (numbers: number[]) => {
   const sorted = [...numbers].sort((a, b) => a - b);
 
-  const middle = Math.floor(sorted.length / 2);
+  const index = Math.floor(sorted.length * 0.3);
 
-  if (sorted.length % 2 === 0) {
-    return (sorted[middle - 1] + sorted[middle]) / 2;
-  }
-
-  return sorted[middle];
+  return sorted[Math.min(index, sorted.length - 1)];
 };
 
 export function MoneyDrip({ transactions }: MoneyDripProps) {
@@ -55,29 +54,12 @@ export function MoneyDrip({ transactions }: MoneyDripProps) {
   // 2. Build personal spending baseline
   const hasEnoughData = validExpenses.length >= 5;
 
-  const spendingMedian = hasEnoughData
-    ? getMedian(validExpenses)
+  const spendingBaseline = hasEnoughData
+    ? getPercentile30(validExpenses)
     : 0;
 
   // 3. Small spending = 40% of personal median
-  const smallSpendingLimit = spendingMedian * 0.4;
-
-  // TEMP DEBUG: visible diagnostics (remove before demo recording)
-  const debugCounts: Record<string, number> = {};
-  transactions.forEach((t) => {
-    const amt = Number(t.amount);
-    const m = t.merchant?.trim();
-    if (hasEnoughData && t.type === "expense" && amt > 0 && amt <= smallSpendingLimit && m) {
-      const k = m.toLowerCase();
-      debugCounts[k] = (debugCounts[k] ?? 0) + 1;
-    }
-  });
-  const debugInfo = {
-    expenseCount: validExpenses.length,
-    median: spendingMedian.toFixed(2),
-    smallLimit: smallSpendingLimit.toFixed(2),
-    qualifyingCounts: debugCounts,
-  };
+  const smallSpendingLimit = spendingBaseline;
 
   // 4. Group qualifying small purchases by merchant
   const merchantMap: Record<string, MerchantSpending> = {};
@@ -97,7 +79,7 @@ export function MoneyDrip({ transactions }: MoneyDripProps) {
       return;
     }
 
-    const key = merchant.toLowerCase();
+    const key = merchant.toLowerCase().replace(/[s'.,-]/g, "");
 
     if (!merchantMap[key]) {
       merchantMap[key] = {
@@ -138,11 +120,6 @@ export function MoneyDrip({ transactions }: MoneyDripProps) {
           </h3>
         </div>
       </div>
-
-      {/* TEMP DEBUG */}
-      <pre className="mb-2 rounded-lg bg-black/5 p-2 text-[9px] text-[#805747]">
-        {JSON.stringify(debugInfo, null, 1)}
-      </pre>
 
       {/* Main Amount */}
       <div className="mt-4">

@@ -70,8 +70,8 @@ export default function ManualPage() {
       throw new Error(data.error || "Failed to save transaction.");
     }
 
+    await router.refresh();
     router.push("/transactions");
-    router.refresh();
   } catch (error) {
     console.error("Manual transaction error:", error);
 

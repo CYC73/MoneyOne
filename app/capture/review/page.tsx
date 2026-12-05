@@ -131,8 +131,8 @@ const handleSave = async () => {
     }
 
     // Go to Transactions page
+    await router.refresh();
     router.push("/transactions");
-    router.refresh();
 
   } catch (error) {
     console.error("Save transaction error:", error);
