@@ -300,7 +300,7 @@ export default function ScanReceiptPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FFF9F5] px-5 pb-10 pt-8">
+    <main className="min-h-screen bg-[#FFF9F5] px-5 pb-10 pt-8 pb-28">
       <div className="mx-auto max-w-lg">
 
         {/* Header */}

@@ -144,7 +144,7 @@ export default function VoicePage() {
     };
 
   return (
-    <main className="min-h-screen bg-[var(--mo-cream)] px-5 py-8 text-[#34302E] md:px-10">
+    <main className="min-h-screen bg-[var(--mo-cream)] px-5 py-8 text-[#34302E] md:px-10 pb-28">
       <div className="mx-auto max-w-[760px]">
 
         {/* Header */}

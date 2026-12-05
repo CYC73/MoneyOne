@@ -228,7 +228,7 @@ export default function BulkReviewPage() {
     };
 
   return (
-    <main className="min-h-screen bg-[var(--mo-cream)] px-5 py-8">
+    <main className="min-h-screen bg-[var(--mo-cream)] px-5 py-8 pb-28">
       <div className="mx-auto max-w-[760px]">
 
         <button
