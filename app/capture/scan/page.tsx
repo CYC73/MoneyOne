@@ -70,13 +70,22 @@ export default function ScanReceiptPage() {
 
     video.srcObject = stream;
 
-    video.play()
-      .then(() => {
-        setIsCameraReady(true);
-      })
-      .catch(() => {
-        setErrorMessage("Unable to start camera preview. Please try again.");
-      });
+          video.play()
+            .then(() => setIsCameraReady(true))
+            .catch(() => {
+              // Transient race: the video element may not be mounted yet
+              // on the first play attempt. Retry once before surfacing
+              // an error — a single failure self-heals the next frame.
+              setTimeout(() => {
+                video.play()
+                  .then(() => setIsCameraReady(true))
+                  .catch(() => {
+                    setErrorMessage(
+                      "Unable to display camera preview. Please try again."
+                    );
+                  });
+              }, 300);
+            });
   }, [isStartingCamera]);
 
   // Start rear camera.
