@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CaptureNav } from "@/components/moneyone/layout/capture-nav";
 import { CATEGORIES_BY_TYPE } from "@/lib/categories";
 import { useRouter } from "next/navigation";
 import type { Transaction } from "@/components/moneyone/types/transaction";
@@ -385,6 +386,7 @@ const handleSave = async () => {
 
 
       </div>
+          <CaptureNav />
     </main>
   );
 }

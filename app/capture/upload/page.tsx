@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CaptureNav } from "@/components/moneyone/layout/capture-nav";
 import type { Transaction } from "@/components/moneyone/types/transaction";
 import { useRouter } from "next/navigation";
 
@@ -613,6 +614,7 @@ export default function UploadPage() {
 
 
       </div>
+          <CaptureNav />
     </main>
   );
 }

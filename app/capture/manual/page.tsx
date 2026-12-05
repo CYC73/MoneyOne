@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CaptureNav } from "@/components/moneyone/layout/capture-nav";
 import { useRouter } from "next/navigation";
 import { CATEGORIES_BY_TYPE } from "@/lib/categories";
 
@@ -261,6 +262,7 @@ export default function ManualPage() {
 
         </form>
       </div>
+          <CaptureNav />
     </main>
   );
 }

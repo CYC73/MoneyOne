@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CaptureNav } from "@/components/moneyone/layout/capture-nav";
 import { useRouter } from "next/navigation";
 import { CATEGORIES_BY_TYPE } from "@/lib/categories";
 import type { Transaction } from "@/components/moneyone/types/transaction";
@@ -493,6 +494,7 @@ export default function BulkReviewPage() {
           </div>        
           )}
         </div>
+          <CaptureNav />
     </main>
   );
 }

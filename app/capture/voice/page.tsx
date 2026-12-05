@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { CaptureNav } from "@/components/moneyone/layout/capture-nav";
 import { useRouter } from "next/navigation";
 
 type RecognitionResult = {
@@ -297,6 +298,7 @@ export default function VoicePage() {
         </section>
 
       </div>
+          <CaptureNav />
     </main>
   );
 }

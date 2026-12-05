@@ -2,6 +2,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { CaptureNav } from "@/components/moneyone/layout/capture-nav";
 import { useRouter } from "next/navigation";
 
 export default function ScanReceiptPage() {
@@ -500,6 +501,7 @@ export default function ScanReceiptPage() {
 
 
       </div>
+          <CaptureNav />
     </main>
   );
 }
