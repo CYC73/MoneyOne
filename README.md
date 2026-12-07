@@ -2,56 +2,89 @@
 
 **Your Money, All in One Place.**
 
-MoneyOne is a personal finance record consolidation tool. It helps you bring financial records scattered across bank screenshots, e-wallet receipts, paper receipts, voice notes, and memory into one organized, searchable transaction history — and turns it into trustworthy spending insights.
+**From Scattered Financial Records to Financial Clarity.**
 
-Built for a 7-day hackathon by a solo student developer.
+MoneyOne is an AI-powered personal finance platform that brings scattered financial records together, organises different types of transactions, and helps users understand their spending patterns.
 
-## What it does
+Instead of relying on manual entry alone, users can capture transaction records from multiple sources and turn them into organised financial data.
 
-- **Money Island Dashboard** — a distinctive island-style home navigation with three clickable destinations (Wallet, Transactions, Insights) and a radial Smart Capture quick-action menu.
-- **Smart Capture (4 input methods)**
-  - 📤 **Upload** — drag & drop screenshots/images/PDFs; images are compressed in-browser, PDF pages are rendered via PDF.js, then sent to a vision AI.
-  - 📷 **Scan Receipt** — live rear-camera capture with preview/retake, works on mobile over HTTPS.
-  - 🎙 **Voice Entry** — browser speech-to-text, then AI extracts the transaction for confirmation.
-  - ✍️ **Manual Entry** — a straightforward validated form.
-- **AI extraction** — Groq vision/text models extract structured transactions (type, amount, merchant, category, date) from receipts and transcripts. Duplicate *images* are detected via SHA-256 hashes so the same screenshot is never processed twice.
-- **Bulk Review** — extracted transactions are reviewed/edited by the user before being confirmed and saved. Extraction ≠ confirmation.
-- **Transactions** — unified timeline with search, inline edit, and delete.
-- **Wallet** — Total Income, Actual Expenses, and Net Cash Flow for the selected month, computed deterministically from confirmed records (internal transfers excluded).
-- **Insights** — category breakdown, spending calendar, and spending universe visualizations for the selected month.
+## The Problem
 
-## Tech stack
+Paying in Malaysia takes seconds — through cash, QR payments, e-wallets and online banking. But the records behind these payments are scattered across different platforms, screenshots, PDFs and physical receipts.
 
-- [Next.js](https://nextjs.org) (App Router) + TypeScript + React
-- [Supabase](https://supabase.com) — Postgres, auth (email + email confirmation), Row Level Security
-- [Groq](https://groq.com) — vision & text LLM extraction (`groq-sdk`)
-- [pdfjs-dist](https://github.com/mozilla/pdf.js) — client-side PDF page rendering
-- Tailwind CSS + custom design tokens (`styles/tokens.css`)
+Bank and e-wallet apps only show transactions within their own ecosystems, while many expense trackers still rely heavily on manual entry.
 
-## Getting started
+As a result, having transaction records does not necessarily mean having a clear picture of personal finances.
 
-1. Install dependencies:
+**Where does my money actually go?**
 
-   ```bash
-   npm install
-   ```
+## Key Features
 
-2. Create `.env.local` (see `.env.example` for the variable names):
+### 1. Smart Capture — Bring Different Records Together
 
-   ```
-   NEXT_PUBLIC_SUPABASE_URL=...
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=...
-   GROQ_API_KEY=...
-   ```
+MoneyOne offers four ways to record transactions:
 
-3. Set up the Supabase tables (`transactions`, `capture_uploads`) and enable Row Level Security.
+- **Manual Entry** — Add transactions directly.
+- **Voice Input** — Enter transactions using voice.
+- **Image & PDF Upload** — Import transaction screenshots and TNG statement PDFs.
+- **Receipt Scanning** — Capture physical receipts.
 
-4. Run the dev server:
+**AI-Powered Transaction Extraction**
 
-   ```bash
-   npm run dev
-   ```
+AI extracts key details such as merchant, amount, date and category from supported transaction images, receipts and TNG statement PDFs. Users can review and confirm the extracted information before saving.
 
-   Open [http://localhost:3000](http://localhost:3000).
+Additional capabilities:
 
+- **Bulk Upload** — Upload multiple files at once.
+- **Duplicate Detection** — Identify potential duplicate records and help reduce double-counting.
 
+### 2. Wallet & Transactions — Understand Your Money Flow
+
+Manage different types of financial transactions in one place.
+
+- **Income & Expenses** — Track money coming in and going out.
+- **Net Cash Flow** — View the difference between income and expenses.
+- **Internal Transfer Handling** — Recognise transfers between a user's own accounts, such as moving money from a bank account to TNG, so they are not mistakenly counted as spending.
+- **Refund Handling** — Record refunds as part of transaction history.
+- **Transaction Management** — Search, filter, sort, edit and delete transaction records.
+
+### 3. Spending Insights — Discover Where Your Money Goes
+
+Turn organised transaction records into insights that help users recognise spending habits.
+
+- **Category Breakdown** — See which categories account for the largest share of expenses.
+- **Spending Calendar** — Explore daily spending activity and identify days with frequent or heavier spending.
+- **Money Leaks** — Discover overlooked spending patterns:
+  - **Repeated Small Purchases** — Identify recurring low-value spending.
+  - **Frequently Visited Merchants** — See which merchants appear repeatedly.
+  - **Daily Spending Spikes** — Spot unusually high daily spending.
+
+## What Makes MoneyOne Different?
+
+Unlike basic expense trackers that mainly focus on recording expenses, MoneyOne combines multi-source transaction capture, AI-powered extraction, transfer-aware transaction handling and spending pattern discovery.
+
+It helps users move beyond simply recording transactions to gaining a clearer understanding of where their money goes.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | Next.js, React, TypeScript |
+| Backend & Database | Supabase |
+| AI Integration | ILMU AI models, with Groq API as an automatic fallback |
+
+## How to Try MoneyOne
+
+MoneyOne works on both desktop and mobile browsers, with no installation required.
+
+**Recommended:** Try MoneyOne on a mobile phone for the best experience with Smart Capture features such as Voice Input and Receipt Scanning.
+
+1. Open the live application: **[moneyone.vercel.app](https://moneyone.vercel.app)**
+2. Sign up with an email address.
+3. Verify your account through the confirmation email.
+4. Log in and explore Smart Capture, Wallet, Transactions and Insights.
+
+MoneyOne can also be installed as a Progressive Web App (PWA) on supported devices.
+
+- **iPhone**: Open the link in Safari → Share → Add to Home Screen.
+- **Android**: Open the link in Chrome → Three-dot menu → Install app / Add to Home screen.
